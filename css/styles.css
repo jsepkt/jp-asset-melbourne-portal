@@ -1674,11 +1674,11 @@ body.deck-mode .slide-section.active-slide {
 }
 
 /* ==========================================================================
-   Faded Domain Background Images & Matte Glass Depth Hierarchy
+   Faded Domain Background Images & Curated Luxury Card Architecture
    ========================================================================== */
 .hero-section {
   background-image:
-    linear-gradient(135deg, rgba(14, 22, 34, 0.86) 0%, rgba(12, 19, 30, 0.94) 100%),
+    linear-gradient(135deg, rgba(13, 21, 33, 0.88) 0%, rgba(10, 16, 26, 0.95) 100%),
     url('../assets/bg-melbourne.jpg');
   background-size: cover;
   background-position: center;
@@ -1687,51 +1687,49 @@ body.deck-mode .slide-section.active-slide {
 .stat-ribbon-item,
 .bg-melbourne {
   background-image:
-    linear-gradient(155deg, rgba(16, 25, 38, 0.82) 0%, rgba(10, 16, 25, 0.92) 100%),
-    url('../assets/bg-melbourne.jpg') !important;
-  background-size: cover !important;
-  background-position: center !important;
+    linear-gradient(150deg, rgba(15, 24, 38, 0.88) 0%, rgba(10, 16, 25, 0.96) 100%),
+    url('../assets/bg-melbourne.jpg');
+  background-size: cover;
+  background-position: center;
 }
 
 .kpi-card,
 .exit-card,
 .chart-card,
 .matrix-card,
-.door-card,
 .bg-wealth {
   background-image:
-    linear-gradient(155deg, rgba(17, 27, 42, 0.84) 0%, rgba(10, 16, 25, 0.93) 100%),
-    url('../assets/bg-wealth.jpg') !important;
-  background-size: cover !important;
-  background-position: center !important;
+    linear-gradient(150deg, rgba(18, 27, 41, 0.88) 0%, rgba(10, 16, 25, 0.96) 100%),
+    url('../assets/bg-wealth.jpg');
+  background-size: cover;
+  background-position: center;
 }
 
 .kpi-card.highlight,
 .exit-card.year7,
 .matrix-card.active {
   background-image:
-    linear-gradient(155deg, rgba(26, 38, 54, 0.80) 0%, rgba(11, 18, 29, 0.92) 100%),
-    url('../assets/bg-wealth.jpg') !important;
+    linear-gradient(150deg, rgba(26, 37, 53, 0.84) 0%, rgba(11, 18, 29, 0.95) 100%),
+    url('../assets/bg-wealth.jpg');
 }
 
-.panel,
 .phase-card,
 .phase-detail-drawer,
 .bg-blueprint {
   background-image:
-    linear-gradient(155deg, rgba(18, 28, 43, 0.85) 0%, rgba(10, 16, 25, 0.93) 100%),
-    url('../assets/bg-blueprint.jpg') !important;
-  background-size: cover !important;
-  background-position: center !important;
+    linear-gradient(150deg, rgba(16, 26, 41, 0.89) 0%, rgba(10, 16, 25, 0.96) 100%),
+    url('../assets/bg-blueprint.jpg');
+  background-size: cover;
+  background-position: center;
 }
 
 .eoi-confirmation,
 .bg-shield {
   background-image:
-    linear-gradient(155deg, rgba(16, 26, 39, 0.83) 0%, rgba(10, 16, 25, 0.93) 100%),
-    url('../assets/bg-shield.jpg') !important;
-  background-size: cover !important;
-  background-position: center !important;
+    linear-gradient(150deg, rgba(15, 26, 36, 0.88) 0%, rgba(10, 16, 25, 0.96) 100%),
+    url('../assets/bg-shield.jpg');
+  background-size: cover;
+  background-position: center;
 }
 
 /* Clean matte glass on compact interactive controls for crisp legibility */
@@ -1739,7 +1737,7 @@ body.deck-mode .slide-section.active-slide {
 .waiting-item,
 .waterfall-step,
 .mobile-year-card {
-  background: linear-gradient(155deg, rgba(22, 34, 51, 0.94), rgba(13, 20, 31, 0.98));
+  background: linear-gradient(155deg, rgba(22, 34, 51, 0.95), rgba(13, 20, 31, 0.99));
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
@@ -1751,6 +1749,7 @@ body.deck-mode .slide-section.active-slide {
   background: linear-gradient(155deg, rgba(72, 24, 34, 0.9), rgba(16, 22, 33, 0.96));
 }
 
+/* Unified Institutional Card Proportions & Elevations */
 .panel,
 .kpi-card,
 .exit-card,
@@ -1758,13 +1757,55 @@ body.deck-mode .slide-section.active-slide {
 .door-card,
 .stat-ribbon-item,
 .phase-card {
-  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
 .panel,
 .door-card {
   position: relative;
   overflow: hidden;
+  padding: 1.65rem 1.6rem;
+  border-radius: 16px;
+}
+
+.panel.card-uniform {
+  min-height: 206px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.panel.card-tall {
+  min-height: 278px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.door-card {
+  min-height: 256px;
+  padding: 1.65rem 1.6rem;
+  border-radius: 16px;
+}
+
+.panel.welcome-feature-card {
+  min-height: 120px;
+  padding: 1.3rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.panel.welcome-feature-card > div:not(.card-bg-icon) {
+  max-width: 78%;
+}
+
+.panel.card-tall .check-list,
+.panel.card-tall > p,
+.panel.card-uniform > p,
+.panel.card-uniform > div:not(.card-bg-icon),
+.door-card > div:not(.card-bg-icon) {
+  padding-right: 12%;
 }
 
 .panel > *:not(.card-bg-icon),
@@ -1773,6 +1814,69 @@ body.deck-mode .slide-section.active-slide {
   z-index: 2;
 }
 
+/* Top Luminous Accent Line + Harmonized Dark-Luxury Surface Themes */
+.panel::before,
+.door-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 1.25rem;
+  right: 1.25rem;
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(212, 175, 106, 0.55), rgba(212, 175, 106, 0.12), transparent);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.card-theme-gold {
+  background:
+    radial-gradient(circle at 90% 50%, rgba(212, 175, 106, 0.16) 0%, rgba(212, 175, 106, 0.04) 45%, transparent 72%),
+    linear-gradient(150deg, #1b2231 0%, #101724 58%, #0b111b 100%) !important;
+  border-color: rgba(212, 175, 106, 0.34) !important;
+}
+
+.card-theme-gold::before {
+  background: linear-gradient(90deg, rgba(235, 208, 150, 0.72), rgba(212, 175, 106, 0.18), transparent);
+}
+
+.card-theme-gold:hover {
+  border-color: rgba(235, 208, 150, 0.62) !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 28px rgba(212, 175, 106, 0.12) !important;
+}
+
+.card-theme-emerald {
+  background:
+    radial-gradient(circle at 90% 50%, rgba(46, 204, 138, 0.14) 0%, rgba(46, 204, 138, 0.03) 46%, transparent 72%),
+    linear-gradient(150deg, #122327 0%, #0f1924 58%, #0a111a 100%) !important;
+  border-color: rgba(46, 204, 138, 0.30) !important;
+}
+
+.card-theme-emerald::before {
+  background: linear-gradient(90deg, rgba(78, 240, 170, 0.68), rgba(46, 204, 138, 0.16), transparent);
+}
+
+.card-theme-emerald:hover {
+  border-color: rgba(78, 240, 170, 0.56) !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 28px rgba(46, 204, 138, 0.12) !important;
+}
+
+.card-theme-sapphire {
+  background:
+    radial-gradient(circle at 90% 50%, rgba(91, 164, 229, 0.16) 0%, rgba(91, 164, 229, 0.04) 46%, transparent 72%),
+    linear-gradient(150deg, #152236 0%, #0f1826 58%, #0a111b 100%) !important;
+  border-color: rgba(91, 164, 229, 0.32) !important;
+}
+
+.card-theme-sapphire::before {
+  background: linear-gradient(90deg, rgba(124, 192, 255, 0.7), rgba(91, 164, 229, 0.18), transparent);
+}
+
+.card-theme-sapphire:hover {
+  border-color: rgba(124, 192, 255, 0.58) !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 28px rgba(91, 164, 229, 0.13) !important;
+}
+
+/* Proportional Right-Anchored Editorial Watermark (Zero Aspect Distortion) */
 .card-bg-icon {
   position: absolute;
   inset: 0;
@@ -1780,21 +1884,64 @@ body.deck-mode .slide-section.active-slide {
   height: 100%;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.22;
   overflow: hidden;
-  transition: opacity 0.3s ease, transform 0.35s ease;
-}
-
-.panel:hover .card-bg-icon,
-.door-card:hover .card-bg-icon {
-  opacity: 0.30;
-  transform: scale(1.03);
+  -webkit-mask-image: linear-gradient(100deg, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.24) 42%, rgba(0, 0, 0, 0.88) 100%);
+  mask-image: linear-gradient(100deg, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.24) 42%, rgba(0, 0, 0, 0.88) 100%);
+  transition: opacity 0.3s ease, transform 0.38s ease;
 }
 
 .card-bg-icon svg {
-  width: 100%;
-  height: 100%;
-  display: block;
+  position: absolute;
+  right: 1.15rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40%;
+  height: 78%;
+  opacity: 0.30;
+  filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.45));
+  transition: transform 0.38s ease, opacity 0.3s ease;
+}
+
+.welcome-feature-card .card-bg-icon svg {
+  width: 32%;
+  height: 80%;
+  right: 1.15rem;
+  opacity: 0.34;
+}
+
+.panel:hover .card-bg-icon svg,
+.door-card:hover .card-bg-icon svg {
+  opacity: 0.42;
+  transform: translateY(-50%) scale(1.06);
+}
+
+@media (max-width: 767.98px) {
+  .panel.card-uniform,
+  .panel.card-tall,
+  .door-card {
+    min-height: auto;
+    padding: 1.25rem 1.15rem;
+  }
+  .panel.welcome-feature-card {
+    min-height: 108px;
+    padding: 1.1rem 1.15rem;
+  }
+  .panel.welcome-feature-card > div:not(.card-bg-icon) {
+    max-width: 84%;
+  }
+  .panel.card-tall .check-list,
+  .panel.card-tall > p,
+  .panel.card-uniform > p,
+  .panel.card-uniform > div:not(.card-bg-icon),
+  .door-card > div:not(.card-bg-icon) {
+    padding-right: 8%;
+  }
+  .card-bg-icon svg {
+    width: 34%;
+    height: 70%;
+    right: 0.65rem;
+    opacity: 0.24;
+  }
 }
 
 @media print {
@@ -1810,7 +1957,7 @@ body.deck-mode .slide-section.active-slide {
 .stat-ribbon-item:hover,
 .waterfall-step:hover,
 .matrix-card:hover {
-  filter: brightness(1.06);
+  transform: translateY(-3px);
 }
 
 /* ==========================================================================
@@ -1997,7 +2144,7 @@ table.pro-table td {
   .kpi-card,
   .door-card,
   .matrix-card {
-    padding: 1.05rem 1rem;
+    padding: 1.2rem 1.1rem;
     border-radius: 14px;
   }
   .stat-ribbon-item {
