@@ -15,8 +15,8 @@
       { id: 'projections', label: '7. Simulator', shortLabel: 'Simulator', icon: 'bi-sliders' },
       { id: 'scenarios', label: '8. Ledger', shortLabel: 'Ledger', icon: 'bi-table' },
       { id: 'resilience', label: '9. Stress Test', shortLabel: 'Shock Test', icon: 'bi-umbrella' },
-      { id: 'faq', label: '10. Investor Q&A', shortLabel: 'Q&A', icon: 'bi-chat-square-quote' },
-      { id: 'next-steps', label: '11. Reserve Tour', shortLabel: 'Tour', icon: 'bi-calendar2-check' }
+      { id: 'faq', label: '10. Q&A', shortLabel: 'Q&A', icon: 'bi-chat-square-quote' },
+      { id: 'next-steps', label: '11. Book Tour', shortLabel: 'Tour', icon: 'bi-calendar2-check' }
     ],
 
     SPV_GOVERNANCE_PILLARS: [

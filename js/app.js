@@ -13,7 +13,8 @@
           return isNaN(n) ? 0 : n;
         });
         ngModel.$formatters.push(function (val) {
-          return val !== undefined && val !== null ? String(val) : '0';
+          var n = parseFloat(val);
+          return isNaN(n) ? 0 : n;
         });
       }
     };
