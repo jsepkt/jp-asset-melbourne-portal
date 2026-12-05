@@ -97,9 +97,12 @@
   <link href="vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <script src="vendor/angularjs/angular.min.js"></script>
+  <script src="js/data/proposalData.js"></script>
+  <script src="js/services/financialEngine.js"></script>
   <script src="js/app.js"></script>
 </head>
 <body ng-controller="PresentationCtrl" ng-cloak>
+  <a href="#main-content" class="skip-link no-print">Skip to investor briefing</a>
   <!-- Shared Glossy 3D Vector Shading Gradients -->
   <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
     <defs>
@@ -283,7 +286,7 @@
   <!-- =========================================================================
        MAIN STRUCTURED MULTI-PAGE CONTAINER
        ========================================================================= -->
-  <main class="container-xxl py-2 py-md-4 pb-5 px-3 px-md-4">
+  <main id="main-content" class="container-xxl py-2 py-md-4 pb-5 px-3 px-md-4">
 
     <!-- Page Breadcrumb & Quick Switcher (Visible in Paged Mode) -->
     <div class="page-breadcrumb no-print" ng-if="deckMode">
@@ -579,10 +582,238 @@
           </div>
         </div>
       </div>
+
+      <!-- 5-Step Capital & Cashflow Waterfall -->
+      <div class="mt-4">
+        <div class="eyebrow">Institutional Capital Flow • How Money Moves</div>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-5 g-2">
+          <div class="col" ng-repeat="w in waterfallSteps">
+            <div class="waterfall-step h-100">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="badge rounded-pill text-bg-dark border border-warning border-opacity-50" style="color:var(--gold-light);">{{w.step}}</span>
+                <span class="num-pop emerald" style="font-size:0.72rem;">{{w.metric}}</span>
+              </div>
+              <h3 style="font-size:0.95rem; margin:0.35rem 0;">{{w.title}}</h3>
+              <p class="mb-0" style="font-size:0.79rem; color:var(--text-muted);">{{w.detail}}</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- =======================================================================
-         PAGE 2: COST OF WAITING & INVESTOR BENEFITS (WITH 3D ISOMETRIC CARDS)
+         PAGE 2: WHY MELBOURNE — SPATIAL TRANSIT-NODE ALPHA
+         ======================================================================= -->
+    <section id="market" class="slide-section" ng-class="{'active-slide': isCurrentPage('market')}">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">AI Spatial Gravity &amp; Market Fundamentals</div>
+          <h2 class="section-title">Why Trust Melbourne: The $15B+ Infrastructure Re-Rating</h2>
+          <p class="section-subtitle">
+            Backed by <span class="num-pop">$15B+</span> Metro Tunnel transit nodes, tight
+            <span class="num-pop emerald">4%–5%</span> industrial vacancies, and a rare <span class="num-pop">-8%</span> 30-year entry reset.
+          </p>
+        </div>
+        <span class="slide-badge">Melbourne • VIC, Australia</span>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-md-6" ng-repeat="m in marketPillars">
+          <div class="panel card-uniform h-100" ng-class="[$index % 2 === 0 ? 'card-theme-sapphire' : 'card-theme-gold']">
+            <div class="card-bg-icon" aria-hidden="true">
+              <svg ng-if="$index === 0" viewBox="0 0 56 56" preserveAspectRatio="xMaxYMid meet">
+                <polygon points="10,36 22,24 32,30 46,14 46,44 10,44" fill="rgba(212,175,106,0.28)" />
+                <polyline points="10,20 22,34 32,26 46,12" stroke="#2ecc8a" stroke-width="3.2" fill="none" stroke-linecap="round" />
+                <circle cx="22" cy="34" r="4.5" fill="#ebd096" />
+              </svg>
+              <svg ng-if="$index === 1" viewBox="0 0 56 56" preserveAspectRatio="xMaxYMid meet">
+                <polygon points="12,38 20,38 20,26 12,26" fill="#5ba4e5" />
+                <polygon points="24,38 32,38 32,19 24,19" fill="#d4af6a" />
+                <polygon points="36,38 44,38 44,12 36,12" fill="#2ecc8a" />
+                <polygon points="36,12 44,12 47,9 39,9" fill="#a8f5d1" />
+              </svg>
+              <svg ng-if="$index === 2" viewBox="0 0 56 56" preserveAspectRatio="xMaxYMid meet">
+                <polygon points="28,10 46,19 28,28 10,19" fill="#7cc0ff" />
+                <polygon points="10,19 28,28 28,42 10,33" fill="#2a5780" />
+                <polygon points="46,19 28,28 28,42 46,33" fill="#183652" />
+                <circle cx="28" cy="19" r="4.5" fill="#ebd096" />
+              </svg>
+              <svg ng-if="$index === 3" viewBox="0 0 56 56" preserveAspectRatio="xMaxYMid meet">
+                <circle cx="28" cy="28" r="17" fill="#1d3550" stroke="#d4af6a" stroke-width="2" />
+                <ellipse cx="28" cy="28" rx="8" ry="17" fill="none" stroke="#2ecc8a" stroke-width="1.6" />
+                <line x1="11" y1="28" x2="45" y2="28" stroke="#ebd096" stroke-width="1.4" />
+              </svg>
+            </div>
+            <div>
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-2">
+                <span class="audit-pill strength mb-0">{{m.tag}}</span>
+                <span class="num-pop">{{m.metric}}</span>
+              </div>
+              <h3 class="mb-2">{{m.title}}</h3>
+              <p class="mb-0">{{m.detail}}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 align-items-stretch">
+        <div class="col-12 col-lg-6">
+          <div class="pencil-plate h-100">
+            <svg viewBox="0 0 460 140" class="w-100 h-auto d-block" role="img" aria-label="Pencil sketch of Melbourne Metro Tunnel and Fitzroy corridor">
+              <path d="M 30 95 Q 150 45, 250 75 T 430 45" class="pencil-stroke pencil-emerald" stroke-width="2.4" stroke-dasharray="6 3" />
+              <path d="M 30 42 Q 160 65, 260 40 T 425 90" class="pencil-stroke pencil-gold" stroke-width="2" />
+              <circle cx="85" cy="70" r="7" class="pencil-stroke pencil-emerald" stroke-width="2" />
+              <text x="58" y="96" fill="#2c2822" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">ARDEN / PARKVILLE</text>
+              <circle cx="235" cy="64" r="8" class="pencil-stroke pencil-gold" stroke-width="2.2" />
+              <text x="195" y="92" fill="#a67824" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800">FITZROY / HQ</text>
+              <circle cx="375" cy="65" r="7" class="pencil-stroke pencil-emerald" stroke-width="2" />
+              <text x="330" y="92" fill="#2c2822" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">EASTERN CORE / LOGISTICS</text>
+              <circle cx="422" cy="24" r="14" class="pencil-stroke" stroke-width="1.1" />
+              <path d="M 422 10 L 422 38 M 408 24 L 436 24" class="pencil-stroke" stroke-width="1.1" />
+              <text x="419" y="19" fill="#2c2822" font-family="JetBrains Mono, monospace" font-size="7" font-weight="800">N</text>
+            </svg>
+            <div class="pencil-plate-caption">
+              <span>Transit-Oriented Value Capture (&lt;800m Radius)</span>
+              <span>$15B+ Rail &amp; Freight Catalyst</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="panel card-uniform card-theme-sapphire h-100 justify-content-center">
+            <div class="card-bg-icon" aria-hidden="true">
+              <svg viewBox="0 0 56 56" preserveAspectRatio="xMaxYMid meet">
+                <circle cx="28" cy="28" r="20" fill="none" stroke="#5ba4e5" stroke-width="2" />
+                <polygon points="28,10 33,28 28,46 23,28" fill="url(#grad3dGoldTop)" />
+                <polygon points="10,28 28,23 46,28 28,33" fill="url(#grad3dEmerald)" opacity="0.85" />
+                <circle cx="28" cy="28" r="4" fill="#0b111a" stroke="#ebd096" stroke-width="1.5" />
+              </svg>
+            </div>
+            <h3>AI Spatial-Gravity Thesis ("Two-Speed" Market)</h3>
+            <p class="mb-0">
+              Older Docklands/secondary CBD towers carry ~<span class="num-pop rose">18.9%</span> vacancy, masking a booming
+              inner-ring &amp; logistics market (<span class="num-pop emerald">4%–5%</span> vacancy). By restricting acquisitions
+              within <strong>800m of transit nodes</strong> (Fitzroy, Parkville/Arden, Richmond, West Gate links), we capture
+              institutional tenant stickiness and valuation re-rating.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         PAGE 3: 70/30 SPV STRUCTURE, TERM SHEET & DUE DILIGENCE VAULT
+         ======================================================================= -->
+    <section id="structure" class="slide-section" ng-class="{'active-slide': isCurrentPage('structure')}">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Institutional Legal &amp; Financial Architecture</div>
+          <h2 class="section-title">70/30 SPV Governance, Term Sheet &amp; Due Diligence Vault</h2>
+          <p class="section-subtitle">
+            Ring-fenced Australian <strong>Pty Ltd SPV</strong> ownership with <span class="num-pop">70%</span> investor rights,
+            <span class="num-pop emerald">100%</span> principal priority waterfall, and solicitor trust escrow protection.
+          </p>
+        </div>
+        <span class="ai-score-badge">Diligence Progress: {{getDiligencePct()}}%</span>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-md-6" ng-repeat="g in spvGovernancePillars">
+          <div class="panel card-uniform h-100" ng-class="[['card-theme-gold', 'card-theme-sapphire', 'card-theme-emerald', 'card-theme-gold'][$index]]">
+            <div class="card-bg-icon" aria-hidden="true">
+              <svg ng-if="$index === 0" viewBox="0 0 56 56" preserveAspectRatio="xMaxYMid meet">
+                <polygon points="28,8 46,17 10,17" fill="#ebd096" />
+                <rect x="14" y="19" width="6" height="20" fill="#c89d4e" />
+                <rect x="25" y="19" width="6" height="20" fill="#ebd096" />
+                <rect x="36" y="19" width="6" height="20" fill="#c89d4e" />
+                <rect x="10" y="40" width="36" height="5" fill="#2ecc8a" />
+              </svg>
+              <svg ng-if="$index === 1" viewBox="0 0 56 56" preserveAspectRatio="xMaxYMid meet">
+                <rect x="13" y="10" width="30" height="36" rx="4" fill="#2a4a6e" stroke="#7cc0ff" stroke-width="2" />
+                <line x1="20" y1="20" x2="36" y2="20" stroke="#ebd096" stroke-width="2.5" />
+                <line x1="20" y1="27" x2="36" y2="27" stroke="#7cc0ff" stroke-width="2" />
+                <circle cx="28" cy="36" r="5" fill="#2ecc8a" />
+              </svg>
+              <svg ng-if="$index === 2" viewBox="0 0 56 56" preserveAspectRatio="xMaxYMid meet">
+                <path d="M28 8 L45 15 L45 27 C45 38 37 45 28 49 Z" fill="#1d7a53" />
+                <path d="M28 8 L11 15 L11 27 C11 38 19 45 28 49 Z" fill="#2ecc8a" />
+                <path d="M21 27 L26 32 L36 21" stroke="#0b111a" stroke-width="3.2" fill="none" stroke-linecap="round" />
+              </svg>
+              <svg ng-if="$index === 3" viewBox="0 0 56 56" preserveAspectRatio="xMaxYMid meet">
+                <rect x="12" y="14" width="32" height="28" rx="4" fill="#2a3548" stroke="#ebd096" stroke-width="2" />
+                <circle cx="28" cy="28" r="8" fill="#ebd096" />
+                <circle cx="28" cy="28" r="3" fill="#0b111a" />
+              </svg>
+            </div>
+            <div>
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-2">
+                <span class="audit-pill strength mb-0">{{g.tag}}</span>
+                <span class="num-pop">{{g.metric}}</span>
+              </div>
+              <h3 class="mb-2">{{g.title}}</h3>
+              <p class="mb-0">{{g.detail}}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 align-items-stretch">
+        <div class="col-12 col-lg-6">
+          <div class="chart-card h-100">
+            <div class="chart-header mb-3">
+              <div>
+                <h3 class="chart-title">Executive Summary Term Sheet</h3>
+                <p class="chart-caption">Proposal structural parameters (5 Dec 2026 Mandate)</p>
+              </div>
+              <span class="slide-badge">VIC, Australia</span>
+            </div>
+            <div class="d-flex flex-column">
+              <div class="exit-row" ng-repeat="spec in dealTermsSpec">
+                <span>{{spec.term}}</span>
+                <strong class="text-end" style="font-family:var(--font-sans); font-size:0.84rem; color:var(--gold-light);">{{spec.value}}</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="chart-card h-100">
+            <div class="chart-header mb-2">
+              <div>
+                <h3 class="chart-title">Pre-Commitment Due Diligence Vault</h3>
+                <p class="chart-caption">Interactive verification checklist (saved locally in your browser)</p>
+              </div>
+              <span class="num-pop emerald">{{getDiligencePct()}}% Verified</span>
+            </div>
+            <div class="progress bg-dark mb-3" style="height:8px; border-radius:999px;">
+              <div class="progress-bar" role="progressbar" ng-style="{'width': getDiligencePct() + '%'}"
+                   style="background:linear-gradient(90deg, #d4af6a, #2ecc8a); border-radius:999px;"></div>
+            </div>
+            <div class="d-flex flex-column gap-2">
+              <button type="button"
+                      class="diligence-item"
+                      ng-repeat="item in diligenceChecklist"
+                      ng-class="{checked: diligenceChecks[item.id]}"
+                      ng-click="toggleDiligenceCheck(item.id)">
+                <span class="diligence-check-box" aria-hidden="true">
+                  <i class="bi bi-check-lg" ng-if="diligenceChecks[item.id]"></i>
+                </span>
+                <div class="text-start flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-center gap-2">
+                    <strong class="d-block" style="font-size:0.84rem;">{{item.title}}</strong>
+                    <span class="badge rounded-pill text-bg-dark border border-secondary border-opacity-50" style="font-size:0.64rem;">{{item.phase}}</span>
+                  </div>
+                  <small style="color:var(--text-muted); font-size:0.76rem;">{{item.detail}}</small>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         PAGE 4: COST OF WAITING & INVESTOR BENEFITS
          ======================================================================= -->
     <section id="benefits" class="slide-section" ng-class="{'active-slide': isCurrentPage('benefits')}">
       <div class="section-header">
@@ -741,108 +972,7 @@
     </section>
 
     <!-- =======================================================================
-         PAGE 3: WHY MELBOURNE — SPATIAL TRANSIT-NODE ALPHA
-         ======================================================================= -->
-    <section id="market" class="slide-section" ng-class="{'active-slide': isCurrentPage('market')}">
-      <div class="section-header">
-        <div>
-          <div class="eyebrow">AI Spatial Gravity &amp; Market Fundamentals</div>
-          <h2 class="section-title">Why Trust Melbourne: The $15B+ Infrastructure Re-Rating</h2>
-          <p class="section-subtitle">
-            Backed by <span class="num-pop">$15B+</span> Metro Tunnel transit nodes, tight
-            <span class="num-pop emerald">4%–5%</span> industrial vacancies, and a rare <span class="num-pop">-8%</span> 30-year entry reset.
-          </p>
-        </div>
-        <span class="slide-badge">Melbourne • VIC, Australia</span>
-      </div>
-
-      <div class="row g-3 mb-4">
-        <div class="col-12 col-md-6" ng-repeat="m in marketPillars">
-          <div class="panel card-uniform h-100" ng-class="[$index % 2 === 0 ? 'card-theme-sapphire' : 'card-theme-gold']">
-            <div class="card-bg-icon" aria-hidden="true">
-              <!-- 3D Isometric Icons per Market Pillar -->
-              <svg ng-if="$index === 0" viewBox="0 0 56 56" preserveAspectRatio="xMaxYMid meet">
-                <polygon points="10,36 22,24 32,30 46,14 46,44 10,44" fill="rgba(212,175,106,0.28)" />
-                <polyline points="10,20 22,34 32,26 46,12" stroke="#2ecc8a" stroke-width="3.2" fill="none" stroke-linecap="round" />
-                <circle cx="22" cy="34" r="4.5" fill="#ebd096" />
-              </svg>
-              <svg ng-if="$index === 1" viewBox="0 0 56 56" preserveAspectRatio="xMaxYMid meet">
-                <polygon points="12,38 20,38 20,26 12,26" fill="#5ba4e5" />
-                <polygon points="24,38 32,38 32,19 24,19" fill="#d4af6a" />
-                <polygon points="36,38 44,38 44,12 36,12" fill="#2ecc8a" />
-                <polygon points="36,12 44,12 47,9 39,9" fill="#a8f5d1" />
-              </svg>
-              <svg ng-if="$index === 2" viewBox="0 0 56 56" preserveAspectRatio="xMaxYMid meet">
-                <polygon points="28,10 46,19 28,28 10,19" fill="#7cc0ff" />
-                <polygon points="10,19 28,28 28,42 10,33" fill="#2a5780" />
-                <polygon points="46,19 28,28 28,42 46,33" fill="#183652" />
-                <circle cx="28" cy="19" r="4.5" fill="#ebd096" />
-              </svg>
-              <svg ng-if="$index === 3" viewBox="0 0 56 56" preserveAspectRatio="xMaxYMid meet">
-                <circle cx="28" cy="28" r="17" fill="#1d3550" stroke="#d4af6a" stroke-width="2" />
-                <ellipse cx="28" cy="28" rx="8" ry="17" fill="none" stroke="#2ecc8a" stroke-width="1.6" />
-                <line x1="11" y1="28" x2="45" y2="28" stroke="#ebd096" stroke-width="1.4" />
-              </svg>
-            </div>
-            <div>
-              <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-2">
-                <span class="audit-pill strength mb-0">{{m.tag}}</span>
-                <span class="num-pop">{{m.metric}}</span>
-              </div>
-              <h3 class="mb-2">{{m.title}}</h3>
-              <p class="mb-0">{{m.detail}}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="row g-3 align-items-stretch">
-        <div class="col-12 col-lg-6">
-          <div class="pencil-plate h-100">
-            <svg viewBox="0 0 460 140" class="w-100 h-auto d-block" role="img" aria-label="Pencil sketch of Melbourne Metro Tunnel and Fitzroy corridor">
-              <path d="M 30 95 Q 150 45, 250 75 T 430 45" class="pencil-stroke pencil-emerald" stroke-width="2.4" stroke-dasharray="6 3" />
-              <path d="M 30 42 Q 160 65, 260 40 T 425 90" class="pencil-stroke pencil-gold" stroke-width="2" />
-              <circle cx="85" cy="70" r="7" class="pencil-stroke pencil-emerald" stroke-width="2" />
-              <text x="58" y="96" fill="#2c2822" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">ARDEN / PARKVILLE</text>
-              <circle cx="235" cy="64" r="8" class="pencil-stroke pencil-gold" stroke-width="2.2" />
-              <text x="195" y="92" fill="#a67824" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800">FITZROY / HQ</text>
-              <circle cx="375" cy="65" r="7" class="pencil-stroke pencil-emerald" stroke-width="2" />
-              <text x="330" y="92" fill="#2c2822" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">EASTERN CORE / LOGISTICS</text>
-              <circle cx="422" cy="24" r="14" class="pencil-stroke" stroke-width="1.1" />
-              <path d="M 422 10 L 422 38 M 408 24 L 436 24" class="pencil-stroke" stroke-width="1.1" />
-              <text x="419" y="19" fill="#2c2822" font-family="JetBrains Mono, monospace" font-size="7" font-weight="800">N</text>
-            </svg>
-            <div class="pencil-plate-caption">
-              <span>Transit-Oriented Value Capture (&lt;800m Radius)</span>
-              <span>$15B+ Rail &amp; Freight Catalyst</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-lg-6">
-          <div class="panel card-uniform card-theme-sapphire h-100 justify-content-center">
-            <div class="card-bg-icon" aria-hidden="true">
-              <svg viewBox="0 0 56 56" preserveAspectRatio="xMaxYMid meet">
-                <circle cx="28" cy="28" r="20" fill="none" stroke="#5ba4e5" stroke-width="2" />
-                <polygon points="28,10 33,28 28,46 23,28" fill="url(#grad3dGoldTop)" />
-                <polygon points="10,28 28,23 46,28 28,33" fill="url(#grad3dEmerald)" opacity="0.85" />
-                <circle cx="28" cy="28" r="4" fill="#0b111a" stroke="#ebd096" stroke-width="1.5" />
-              </svg>
-            </div>
-            <h3>AI Spatial-Gravity Thesis ("Two-Speed" Market)</h3>
-            <p class="mb-0">
-              Older Docklands/secondary CBD towers carry ~<span class="num-pop rose">18.9%</span> vacancy, masking a booming
-              inner-ring &amp; logistics market (<span class="num-pop emerald">4%–5%</span> vacancy). By restricting acquisitions
-              within <strong>800m of transit nodes</strong> (Fitzroy, Parkville/Arden, Richmond, West Gate links), we capture
-              institutional tenant stickiness and valuation re-rating.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =======================================================================
-         PAGE 4: WHY JP ASSET HOLDINGS + AI 5-SIGNAL DEAL SCREENING RADAR
+         PAGE 5: WHY JP ASSET HOLDINGS + AI 5-SIGNAL DEAL SCREENING RADAR
          ======================================================================= -->
     <section id="company" class="slide-section" ng-class="{'active-slide': isCurrentPage('company')}">
       <div class="section-header">
@@ -946,23 +1076,6 @@
             <div class="pencil-plate-caption">
               <span>Torrens Title SPV • API Valuations • Solicitor Escrow</span>
               <span>70% Investor Rights</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 5-Step Capital & Cashflow Waterfall -->
-      <div class="mt-4">
-        <div class="eyebrow">Institutional Capital Flow • How Money Moves</div>
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-5 g-2">
-          <div class="col" ng-repeat="w in waterfallSteps">
-            <div class="waterfall-step h-100">
-              <div class="d-flex justify-content-between align-items-center mb-1">
-                <span class="badge rounded-pill text-bg-dark border border-warning border-opacity-50" style="color:var(--gold-light);">{{w.step}}</span>
-                <span class="num-pop emerald" style="font-size:0.72rem;">{{w.metric}}</span>
-              </div>
-              <h3 style="font-size:0.95rem; margin:0.35rem 0;">{{w.title}}</h3>
-              <p class="mb-0" style="font-size:0.79rem; color:var(--text-muted);">{{w.detail}}</p>
             </div>
           </div>
         </div>
@@ -1263,6 +1376,39 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span class="small" style="color:var(--text-muted);">
+          Inspect debt paydown, compare Conservative/Base/Growth scenarios, or download CSV on the next page.
+        </span>
+        <button type="button" class="btn-outline" ng-click="goToPage('scenarios')">
+          View Scenario Matrix &amp; 7-Year Ledger →
+        </button>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         PAGE 8: SCENARIO MATRIX, DEBT DE-RISKING & AUDITABLE CSV LEDGER
+         ======================================================================= -->
+    <section id="scenarios" class="slide-section" ng-class="{'active-slide': isCurrentPage('scenarios')}">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Institutional Analytics &amp; Audit Schedule</div>
+          <h2 class="section-title">Scenario Comparison, Leverage Paydown &amp; 7-Year Ledger</h2>
+          <p class="section-subtitle">
+            Switch directly between Conservative, Base, and Growth trajectories or export the complete auditable cashflow ledger.
+          </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2 no-print">
+          <button type="button" class="btn-primary py-2 px-3" ng-click="exportLedgerCsv()">
+            <i class="bi bi-file-earmark-spreadsheet"></i>
+            <span>{{csvExported ? 'CSV Downloaded ✓' : 'Export CSV Ledger'}}</span>
+          </button>
+          <button type="button" class="btn-outline py-2 px-3" ng-click="printDeck()">
+            <i class="bi bi-printer me-1"></i>Print Ledger
+          </button>
         </div>
       </div>
 
@@ -1819,13 +1965,13 @@
       <i class="bi bi-house-heart"></i>
       <span>Welcome</span>
     </button>
-    <button type="button" class="mobile-nav-btn" ng-class="{active: isCurrentPage('projections')}" ng-click="goToPage('projections')">
+    <button type="button" class="mobile-nav-btn" ng-class="{active: isCurrentPage('structure')}" ng-click="goToPage('structure')">
+      <i class="bi bi-bank"></i>
+      <span>SPV</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" ng-class="{active: isCurrentPage('projections') || isCurrentPage('scenarios')}" ng-click="goToPage('projections')">
       <i class="bi bi-graph-up-arrow"></i>
       <span>Wealth</span>
-    </button>
-    <button type="button" class="mobile-nav-btn" ng-class="{active: isCurrentPage('resilience')}" ng-click="goToPage('resilience')">
-      <i class="bi bi-umbrella"></i>
-      <span>Recovery</span>
     </button>
     <button type="button" class="mobile-nav-btn" ng-class="{active: isCurrentPage('next-steps')}" ng-click="goToPage('next-steps')">
       <i class="bi bi-calendar2-check"></i>
