@@ -489,7 +489,14 @@
     // Keyboard & browser hash navigation
     if (typeof window.addEventListener === 'function') {
       window.addEventListener('keydown', function (e) {
-        if (!$scope.deckMode) return;
+        if (e.key === 'Escape' && ($scope.legalModalOpen || $scope.mobileMenuOpen)) {
+          $scope.$apply(function () {
+            $scope.legalModalOpen = false;
+            $scope.mobileMenuOpen = false;
+          });
+          return;
+        }
+        if ($scope.legalModalOpen || !$scope.deckMode) return;
         var tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
         if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
         if (e.key === 'ArrowRight') {
@@ -507,6 +514,26 @@
         });
       });
     }
+
+    $scope.legalModalOpen = false;
+    $scope.legalTab = 'all';
+
+    $scope.openLegalModal = function (tab, $event) {
+      if ($event && typeof $event.preventDefault === 'function') {
+        $event.preventDefault();
+      }
+      $scope.legalTab = tab || 'all';
+      $scope.legalModalOpen = true;
+      $scope.mobileMenuOpen = false;
+    };
+
+    $scope.closeLegalModal = function () {
+      $scope.legalModalOpen = false;
+    };
+
+    $scope.setLegalTab = function (tab) {
+      $scope.legalTab = tab || 'all';
+    };
 
     $scope.toggleDeckMode = function () {
       $scope.deckMode = !$scope.deckMode;
