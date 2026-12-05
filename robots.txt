@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jsepkt.github.io/jp-asset-melbourne-portal/sitemap.xml
