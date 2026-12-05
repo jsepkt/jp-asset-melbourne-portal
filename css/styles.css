@@ -2158,6 +2158,102 @@ body.deck-mode .slide-section.active-slide {
   box-shadow: 0 4px 14px rgba(212, 175, 106, 0.28);
 }
 
+.pg-mini-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  transform: scale(1.85);
+}
+
+.pg-drawer-logo {
+  height: 30px;
+  width: auto;
+  object-fit: contain;
+}
+
+.pg-footer-logo-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.65rem;
+  background: rgba(7, 11, 18, 0.85);
+  border: 1px solid rgba(212, 175, 106, 0.32);
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.pg-footer-logo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.pg-card-logo-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.55rem;
+  background: rgba(7, 11, 18, 0.9);
+  border: 1px solid rgba(212, 175, 106, 0.32);
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.pg-card-logo {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.cred-link {
+  color: var(--gold-light);
+  text-decoration: none;
+}
+
+.cred-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.pg-social-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(212, 175, 106, 0.25);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.pg-social-btn:hover {
+  color: var(--gold-light);
+  border-color: var(--gold);
+  background: rgba(212, 175, 106, 0.14);
+  transform: translateY(-1px);
+}
+
+.pg-social-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  background: rgba(212, 175, 106, 0.12);
+  border: 1px solid rgba(212, 175, 106, 0.34);
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.pg-social-pill:hover {
+  background: var(--gold);
+  color: #0b111a;
+}
+
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding-top: 1.15rem;
