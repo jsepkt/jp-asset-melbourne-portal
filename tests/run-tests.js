@@ -76,4 +76,64 @@ capitals.forEach(function (cap) {
   });
 });
 
+// 3. Multi-Page HTML, Asset, JSON-LD, CSS & Dead-Code Audit
+var fs = require('fs');
+var path = require('path');
+var rootDir = path.resolve(__dirname, '..');
+
+['index.html', 'privacy-policy.html', 'legal.html'].forEach(function (file) {
+  var html = fs.readFileSync(path.join(rootDir, file), 'utf8');
+  check(html.indexOf('`') === -1, file + ' must have 0 stray backticks');
+
+  var refMatches = html.match(/(?:src|href)="([^"]+)"/g) || [];
+  refMatches.forEach(function (raw) {
+    var val = raw.replace(/^(?:src|href)="|"$|/g, '');
+    if (/^(https?:|mailto:|tel:|data:|#|\{\{)/.test(val)) return;
+    var clean = val.split('#')[0].split('?')[0];
+    if (clean) {
+      check(fs.existsSync(path.join(rootDir, clean)), file + ' missing referenced asset: ' + clean);
+    }
+  });
+
+  if (file !== 'index.html') {
+    refMatches.forEach(function (raw) {
+      var val = raw.replace(/^(?:src|href)="|"$/g, '');
+      if (val.charAt(0) === '#' && val.length > 1) {
+        check(html.indexOf('id="' + val.slice(1) + '"') !== -1, file + ' broken local anchor: ' + val);
+      }
+    });
+  }
+
+  var idMatches = html.match(/\sid="([^"]+)"/g) || [];
+  var seenIds = {};
+  idMatches.forEach(function (idAttr) {
+    var idVal = idAttr.replace(/^\sid="|"$/g, '');
+    check(!seenIds[idVal], file + ' duplicate element id: ' + idVal);
+    seenIds[idVal] = true;
+  });
+});
+
+var idxHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+var secMatches = idxHtml.match(/<section id="([^"]+)"/g) || [];
+var secIds = secMatches.map(function (s) { return s.replace(/^<section id="|"$/g, ''); });
+var slideIdsList = DATA.SLIDES.map(function (s) { return s.id; });
+check(JSON.stringify(secIds) === JSON.stringify(slideIdsList), 'index.html section sequence must match DATA.SLIDES');
+check(!/openLegalModal|legalModalOpen|desktop-subnav/.test(idxHtml), 'Dead modal/subnav markup removed');
+
+var ldMatches = idxHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) || [];
+check(ldMatches.length === 1, 'Expected JSON-LD structured data block in index.html');
+ldMatches.forEach(function (blk) {
+  var jsonStr = blk.replace(/^<script[^>]*>|<\/script>$/g, '');
+  var parsed = JSON.parse(jsonStr);
+  check(Array.isArray(parsed['@graph']) && parsed['@graph'].length === 3, 'JSON-LD @graph must have 3 entities');
+});
+
+var cssText = fs.readFileSync(path.join(rootDir, 'css/styles.css'), 'utf8');
+var openBraces = (cssText.match(/\{/g) || []).length;
+var closeBraces = (cssText.match(/\}/g) || []).length;
+check(openBraces === closeBraces, 'CSS braces balanced (' + openBraces + ' vs ' + closeBraces + ')');
+
+var sitemapXml = fs.readFileSync(path.join(rootDir, 'sitemap.xml'), 'utf8');
+check(sitemapXml.indexOf('privacy-policy.html') !== -1 && sitemapXml.indexOf('legal.html') !== -1, 'sitemap.xml includes legal & privacy pages');
+
 console.log('ALL TESTS PASSED (' + checks + ' assertions, 0 failures)');

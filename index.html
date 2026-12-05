@@ -153,7 +153,7 @@
 
       <!-- Desktop Command Controls -->
       <div class="d-none d-lg-flex align-items-center flex-nowrap gap-2 flex-shrink-0">
-        <span class="read-progress-pill" title="Briefing sections reviewed">
+        <span class="read-progress-pill d-none d-xl-inline-block" title="Briefing sections reviewed">
           {{getExplorationPct()}}% Briefed
         </span>
         <div class="segmented" role="group" aria-label="Display Currency">
@@ -199,6 +199,7 @@
            class="site-nav-link"
            ng-repeat="s in slides"
            ng-class="{active: activeSlide === $index}"
+           ng-attr-aria-current="{{activeSlide === $index ? 'page' : undefined}}"
            ng-click="goToSlide($index, $event)">
           <i class="bi {{s.icon}}"></i>
           <span>{{s.label}}</span>
@@ -295,9 +296,15 @@
           {{activeSlide + 1}} / {{slides.length}}
         </span>
         <strong class="text-white">{{slides[activeSlide].shortLabel}}</strong>
+        <span class="badge rounded-pill bg-secondary bg-opacity-25 text-warning border border-warning border-opacity-25 d-none d-sm-inline-block">{{scenarios[scenarioKey].name}}</span>
       </div>
-      <div class="d-flex align-items-center gap-2">
-        <span class="badge rounded-pill bg-secondary bg-opacity-25 text-warning border border-warning border-opacity-25">{{scenarios[scenarioKey].name}}</span>
+      <div class="d-flex align-items-center gap-1">
+        <button type="button" class="preset-chip" ng-click="prevSlide()" ng-disabled="activeSlide === 0" aria-label="Previous briefing page">
+          <i class="bi bi-chevron-left"></i> Prev
+        </button>
+        <button type="button" class="preset-chip" ng-click="nextSlide()" ng-disabled="activeSlide === slides.length - 1" aria-label="Next briefing page">
+          Next <i class="bi bi-chevron-right"></i>
+        </button>
       </div>
     </div>
 
@@ -1083,7 +1090,7 @@
     </section>
 
     <!-- =======================================================================
-         PAGE 5: 6-YEAR EXECUTION PLAN & 3-DOOR EXIT OPTIONALITY
+         PAGE 6: 6-YEAR EXECUTION PLAN & 3-DOOR EXIT OPTIONALITY
          ======================================================================= -->
     <section id="roadmap" class="slide-section" ng-class="{'active-slide': isCurrentPage('roadmap')}">
       <div class="section-header">
@@ -1177,7 +1184,7 @@
     </section>
 
     <!-- =======================================================================
-         PAGE 6: 6-7 YEAR FINANCIAL PROJECTIONS & ALL GRAPHICAL CHARTS
+         PAGE 7: LIVE RETURN SIMULATOR & WEALTH TRAJECTORY
          ======================================================================= -->
     <section id="projections" class="slide-section" ng-class="{'active-slide': isCurrentPage('projections')}">
       <div class="section-header">
@@ -1561,7 +1568,7 @@
     </section>
 
     <!-- =======================================================================
-         PAGE 7: UNEXPECTED LOSS & RECOVERY STRESS-TEST PLAYBOOK
+         PAGE 9: UNEXPECTED LOSS & RECOVERY STRESS-TEST PLAYBOOK
          ======================================================================= -->
     <section id="resilience" class="slide-section" ng-class="{'active-slide': isCurrentPage('resilience')}">
       <div class="section-header">
@@ -1774,7 +1781,7 @@
     </section>
 
     <!-- =======================================================================
-         PAGE 8: INVESTOR Q&A & OBJECTION CRUSHER
+         PAGE 10: INVESTOR Q&A & OBJECTION CRUSHER
          ======================================================================= -->
     <section id="faq" class="slide-section" ng-class="{'active-slide': isCurrentPage('faq')}">
       <div class="section-header">
@@ -1823,7 +1830,7 @@
     </section>
 
     <!-- =======================================================================
-         PAGE 9: RESERVE ALLOCATION & BOOK MELBOURNE INSPECTION TOUR
+         PAGE 11: RESERVE ALLOCATION & BOOK MELBOURNE INSPECTION TOUR
          ======================================================================= -->
     <section id="next-steps" class="slide-section" ng-class="{'active-slide': isCurrentPage('next-steps')}">
       <div class="section-header">
