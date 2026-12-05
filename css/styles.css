@@ -264,9 +264,18 @@ body {
   border-radius: var(--radius-lg);
   padding: 2.5rem;
   margin-bottom: 2.25rem;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.05);
   position: relative;
   overflow: hidden;
+  scroll-margin-top: 84px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--gold-light) !important;
+  outline-offset: 2px;
 }
 
 .slide-section::before {
@@ -1665,11 +1674,11 @@ body.deck-mode .slide-section.active-slide {
 }
 
 /* ==========================================================================
-   Faded Appropriate Background Images for Every Card
+   Faded Domain Background Images & Matte Glass Depth Hierarchy
    ========================================================================== */
 .hero-section {
   background-image:
-    linear-gradient(135deg, rgba(16, 25, 38, 0.86) 0%, rgba(15, 23, 34, 0.92) 100%),
+    linear-gradient(135deg, rgba(14, 22, 34, 0.86) 0%, rgba(12, 19, 30, 0.94) 100%),
     url('../assets/bg-melbourne.jpg');
   background-size: cover;
   background-position: center;
@@ -1678,7 +1687,7 @@ body.deck-mode .slide-section.active-slide {
 .stat-ribbon-item,
 .bg-melbourne {
   background-image:
-    linear-gradient(155deg, rgba(17, 26, 39, 0.80) 0%, rgba(11, 17, 26, 0.90) 100%),
+    linear-gradient(155deg, rgba(16, 25, 38, 0.82) 0%, rgba(10, 16, 25, 0.92) 100%),
     url('../assets/bg-melbourne.jpg') !important;
   background-size: cover !important;
   background-position: center !important;
@@ -1688,11 +1697,10 @@ body.deck-mode .slide-section.active-slide {
 .exit-card,
 .chart-card,
 .matrix-card,
-.mobile-year-card,
 .door-card,
 .bg-wealth {
   background-image:
-    linear-gradient(155deg, rgba(18, 28, 43, 0.82) 0%, rgba(11, 17, 26, 0.91) 100%),
+    linear-gradient(155deg, rgba(17, 27, 42, 0.84) 0%, rgba(10, 16, 25, 0.93) 100%),
     url('../assets/bg-wealth.jpg') !important;
   background-size: cover !important;
   background-position: center !important;
@@ -1700,41 +1708,57 @@ body.deck-mode .slide-section.active-slide {
 
 .kpi-card.highlight,
 .exit-card.year7,
-.matrix-card.active,
-.mobile-year-card.milestone {
+.matrix-card.active {
   background-image:
-    linear-gradient(155deg, rgba(28, 40, 56, 0.78) 0%, rgba(12, 20, 31, 0.90) 100%),
+    linear-gradient(155deg, rgba(26, 38, 54, 0.80) 0%, rgba(11, 18, 29, 0.92) 100%),
     url('../assets/bg-wealth.jpg') !important;
 }
 
 .panel,
 .phase-card,
 .phase-detail-drawer,
-.waterfall-step,
-.simulator-bar,
 .bg-blueprint {
   background-image:
-    linear-gradient(155deg, rgba(19, 30, 46, 0.83) 0%, rgba(11, 17, 26, 0.92) 100%),
+    linear-gradient(155deg, rgba(18, 28, 43, 0.85) 0%, rgba(10, 16, 25, 0.93) 100%),
     url('../assets/bg-blueprint.jpg') !important;
   background-size: cover !important;
   background-position: center !important;
 }
 
-.shock-btn,
-.waiting-item,
 .eoi-confirmation,
 .bg-shield {
   background-image:
-    linear-gradient(155deg, rgba(17, 27, 40, 0.81) 0%, rgba(10, 16, 25, 0.91) 100%),
+    linear-gradient(155deg, rgba(16, 26, 39, 0.83) 0%, rgba(10, 16, 25, 0.93) 100%),
     url('../assets/bg-shield.jpg') !important;
   background-size: cover !important;
   background-position: center !important;
 }
 
+/* Clean matte glass on compact interactive controls for crisp legibility */
+.shock-btn,
+.waiting-item,
+.waterfall-step,
+.mobile-year-card {
+  background: linear-gradient(155deg, rgba(22, 34, 51, 0.94), rgba(13, 20, 31, 0.98));
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.mobile-year-card.milestone {
+  background: linear-gradient(155deg, rgba(212, 175, 106, 0.14), rgba(16, 25, 38, 0.98));
+}
+
 .shock-btn.active:not(.safe) {
-  background-image:
-    linear-gradient(155deg, rgba(64, 24, 32, 0.78) 0%, rgba(16, 22, 33, 0.92) 100%),
-    url('../assets/bg-shield.jpg') !important;
+  background: linear-gradient(155deg, rgba(72, 24, 34, 0.9), rgba(16, 22, 33, 0.96));
+}
+
+.panel,
+.kpi-card,
+.exit-card,
+.chart-card,
+.door-card,
+.stat-ribbon-item,
+.phase-card {
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .panel:hover,

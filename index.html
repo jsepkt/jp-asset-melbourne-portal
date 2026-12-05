@@ -9,6 +9,7 @@
   <meta property="og:description" content="6–7 Year Investment Roadmap, Live AUD/INR Financial Simulator, and Downside Shock Recovery Playbook." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b111a'/%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='%23d4af6a'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='26' fill='%230b111a'%3EJP%3C/text%3E%3C/svg%3E" />
+  <link rel="preload" as="image" href="assets/bg-melbourne.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -196,7 +197,8 @@
               <div class="col-12 col-sm-7">
                 <input type="text" class="form-control eoi-input"
                        placeholder="Enter your name or family office..."
-                       ng-model="eoi.investorName" />
+                       ng-model="eoi.investorName"
+                       ng-change="saveInvestorName()" />
               </div>
               <div class="col-12 col-sm-5">
                 <button type="button" class="btn-primary w-100 justify-content-center" ng-click="goToPage('overview')">
@@ -774,7 +776,7 @@
           <div class="chart-card h-100">
             <div class="row align-items-center g-3">
               <div class="col-12 col-sm-6 text-center">
-                <svg viewBox="0 0 230 220" class="chart-svg" role="img" aria-label="AI 5-Signal Property Screening Radar">
+                <svg viewBox="0 0 300 236" class="chart-svg" role="img" aria-label="AI 5-Signal Property Screening Radar">
                   <polygon ng-repeat="ring in aiRadar.rings" ng-attr-points="{{ring}}"
                            fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
                   <line ng-repeat="ax in aiRadar.axes"
@@ -968,6 +970,7 @@
             <button type="button" class="preset-chip" ng-class="{active: sim.capitalAud == 1200000}" ng-click="setCapitalPreset(1200000)">$1.2M Proposal</button>
             <button type="button" class="preset-chip" ng-class="{active: sim.capitalAud == 2000000}" ng-click="setCapitalPreset(2000000)">$2.0M</button>
             <button type="button" class="preset-chip" ng-class="{active: sim.capitalAud == 3000000}" ng-click="setCapitalPreset(3000000)">$3.0M</button>
+            <button type="button" class="preset-chip" ng-click="resetDefaults()" title="Reset simulator defaults"><i class="bi bi-arrow-counterclockwise"></i> Reset</button>
           </div>
         </div>
 
@@ -1624,7 +1627,7 @@
         <div class="row g-3 mb-3 no-print">
           <div class="col-12 col-md-4">
             <label class="form-label small text-secondary mb-1">Investor / Family Office Name</label>
-            <input type="text" class="form-control eoi-input" placeholder="e.g., Arjun Capital / Private Investor" ng-model="eoi.investorName" />
+            <input type="text" class="form-control eoi-input" placeholder="e.g., Arjun Capital / Private Investor" ng-model="eoi.investorName" ng-change="saveInvestorName()" />
           </div>
           <div class="col-12 col-md-4">
             <label class="form-label small text-secondary mb-1">Preferred Melbourne Tour Window</label>

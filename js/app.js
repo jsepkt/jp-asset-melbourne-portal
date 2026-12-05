@@ -21,12 +21,37 @@
 
   app.controller('PresentationCtrl', ['$scope', '$timeout', function ($scope, $timeout) {
     // -------------------------------------------------------------------------
-    // Core Presentation & Interactive State
+    // Core Presentation & Interactive State (with Safe LocalStorage Persistence)
     // -------------------------------------------------------------------------
-    $scope.currency = 'AUD'; // 'AUD' or 'INR'
+    var STORAGE_KEY = 'jp_investor_prefs_v1';
+    function loadSavedPrefs() {
+      try {
+        if (typeof window !== 'undefined' && window.localStorage) {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        }
+      } catch (e) { /* private mode / disabled storage */ }
+      return null;
+    }
+    function savePrefs() {
+      try {
+        if (typeof window !== 'undefined' && window.localStorage) {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            currency: $scope.currency,
+            scenarioKey: $scope.scenarioKey,
+            shockKey: $scope.shockKey,
+            sim: $scope.sim,
+            investorName: $scope.eoi.investorName
+          }));
+        }
+      } catch (e) { /* ignore storage quota/privacy errors */ }
+    }
+
+    var saved = loadSavedPrefs();
+    $scope.currency = (saved && (saved.currency === 'AUD' || saved.currency === 'INR')) ? saved.currency : 'AUD';
     $scope.fxRate = 85000000 / 1200000; // Proposal implied rate: 1.2M AUD = 8.5 Cr INR (~70.8333)
-    $scope.scenarioKey = 'base';
-    $scope.shockKey = 'combined'; // 'none', 'vacancy', 'downturn', 'combined'
+    $scope.scenarioKey = (saved && saved.scenarioKey) ? saved.scenarioKey : 'base';
+    $scope.shockKey = (saved && saved.shockKey) ? saved.shockKey : 'combined';
     $scope.deckMode = true; // Multi-page SPA structure by default (toggleable to Full Scroll)
     $scope.activeSlide = 0;
     $scope.mobileMenuOpen = false;
@@ -50,10 +75,14 @@
 
     // Interactive Non-Binding Tour & Allocation Reservation State
     $scope.eoi = {
-      investorName: '',
+      investorName: (saved && saved.investorName) ? saved.investorName : '',
       tourWindow: 'January 2027 (Fitzroy HQ)',
       preferredDoor: 'Door A: Year 6–7 Portfolio Sale',
       reserved: false
+    };
+
+    $scope.saveInvestorName = function () {
+      savePrefs();
     };
 
     $scope.reserveAllocation = function () {
@@ -216,9 +245,9 @@
 
     // Adjustable Simulator Inputs
     $scope.sim = {
-      capitalAud: 1200000,
-      appreciationPct: $scope.scenarios.base.appreciationPct,
-      exitYear: 6
+      capitalAud: (saved && saved.sim && saved.sim.capitalAud) ? Number(saved.sim.capitalAud) : 1200000,
+      appreciationPct: (saved && saved.sim && saved.sim.appreciationPct) ? Number(saved.sim.appreciationPct) : $scope.scenarios[$scope.scenarioKey].appreciationPct,
+      exitYear: (saved && saved.sim && (saved.sim.exitYear === 6 || saved.sim.exitYear === 7)) ? saved.sim.exitYear : 6
     };
 
     // -------------------------------------------------------------------------
@@ -757,15 +786,28 @@
       };
 
       buildCharts(capital, rows, sRows);
+      savePrefs();
+    };
+
+    $scope.resetDefaults = function () {
+      $scope.currency = 'AUD';
+      $scope.scenarioKey = 'base';
+      $scope.shockKey = 'combined';
+      $scope.sim = {
+        capitalAud: 1200000,
+        appreciationPct: $scope.scenarios.base.appreciationPct,
+        exitYear: 6
+      };
+      $scope.recalculate();
     };
 
     // -------------------------------------------------------------------------
     // Native SVG Chart Geometry Builder
     // -------------------------------------------------------------------------
     function buildCharts(capital, rows, sRows) {
-      // 1. Wealth Trajectory Stacked Bar + Total Line (SVG 680 x 280)
+      // 1. Wealth Trajectory Stacked Bar + Total Line (SVG 680 x 270)
       var w1 = 680, h1 = 270;
-      var padL = 62, padR = 24, padT = 26, padB = 38;
+      var padL = 78, padR = 24, padT = 26, padB = 38;
       var plotW = w1 - padL - padR;
       var plotH = h1 - padT - padB;
       var maxWealth = rows[6].totalInvestorWealth * 1.12;
@@ -875,7 +917,7 @@
 
       // 3. Annual Cash Income & Yield Chart (SVG 560 x 235)
       var w3 = 560, h3 = 235;
-      var pL3 = 56, pR3 = 20, pT3 = 24, pB3 = 34;
+      var pL3 = 72, pR3 = 20, pT3 = 24, pB3 = 34;
       var plotW3 = w3 - pL3 - pR3;
       var plotH3 = h3 - pT3 - pB3;
       var maxCash = rows[6].annualCash * 1.18;
@@ -941,7 +983,7 @@
 
       // 6. Unexpected Loss & Recovery Dual-Line SVG Chart (680 x 260)
       var sw = 680, sh = 260;
-      var spL = 64, spR = 28, spT = 26, spB = 38;
+      var spL = 78, spR = 28, spT = 26, spB = 38;
       var sPlotW = sw - spL - spR;
       var sPlotH = sh - spT - spB;
       var minShockVal = capital;
@@ -1005,8 +1047,8 @@
         rightX: sw - spR
       };
 
-      // 7. AI 5-Signal Deal Scoring Radar (Center 115,110, Radius 74)
-      var rcx = 115, rcy = 110, rMax = 74;
+      // 7. AI 5-Signal Deal Scoring Radar (Center 150,118 inside 300x236 viewBox so labels never clip)
+      var rcx = 150, rcy = 118, rMax = 72;
       var radarPoly = [];
       var radarAxes = [];
       var radarRings = [];
