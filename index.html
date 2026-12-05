@@ -50,11 +50,11 @@
         <span class="read-progress-pill" title="Pages reviewed">
           {{getExplorationPct()}}% Briefed
         </span>
-        <div class="segmented btn-group" role="group" title="Switch Currency">
+        <div class="segmented" role="group" title="Switch Currency">
           <button type="button" ng-class="{active: currency === 'AUD'}" ng-click="setCurrency('AUD')">AUD $</button>
           <button type="button" ng-class="{active: currency === 'INR'}" ng-click="setCurrency('INR')">INR ₹</button>
         </div>
-        <div class="segmented btn-group" role="group" title="Select Scenario">
+        <div class="segmented" role="group" title="Select Scenario">
           <button type="button" ng-class="{active: scenarioKey === 'conservative'}" ng-click="setScenario('conservative')">Conservative</button>
           <button type="button" ng-class="{active: scenarioKey === 'base'}" ng-click="setScenario('base')">Base</button>
           <button type="button" ng-class="{active: scenarioKey === 'growth'}" ng-click="setScenario('growth')">Growth</button>
@@ -69,27 +69,16 @@
 
       <!-- Mobile Compact Controls -->
       <div class="d-flex d-lg-none align-items-center gap-2 flex-shrink-0">
-        <div class="segmented btn-group" role="group">
+        <div class="segmented" role="group">
           <button type="button" ng-class="{active: currency === 'AUD'}" ng-click="setCurrency('AUD')">A$</button>
           <button type="button" ng-class="{active: currency === 'INR'}" ng-click="setCurrency('INR')">₹</button>
         </div>
-        <button type="button" class="btn-outline d-inline-flex align-items-center gap-1 px-2 py-1"
+        <button type="button" class="btn-outline d-inline-flex align-items-center gap-1"
                 ng-click="openMobileMenu()" aria-label="Open Navigation Menu">
-          <i class="bi bi-list fs-5"></i>
-          <span class="small fw-bold">Menu</span>
+          <i class="bi bi-list"></i>
+          <span>Menu</span>
         </button>
       </div>
-    </div>
-
-    <!-- Mobile Horizontal Quick-Page Strip (< 992px) -->
-    <div class="mobile-top-pills d-flex d-lg-none" aria-label="Mobile Page Strip">
-      <button type="button"
-              class="mobile-top-pill"
-              ng-repeat="s in slides"
-              ng-class="{active: activeSlide === $index}"
-              ng-click="goToSlide($index)">
-        {{s.shortLabel}}
-      </button>
     </div>
 
     <!-- Laptop Sub-Nav Bar (992px–1399px so all pages stay 1-click accessible on laptops) -->
@@ -157,20 +146,18 @@
   <!-- =========================================================================
        MAIN STRUCTURED MULTI-PAGE CONTAINER
        ========================================================================= -->
-  <main class="container-xxl py-3 py-md-4 pb-5 px-2 px-sm-3 px-md-4">
+  <main class="container-xxl py-2 py-md-4 pb-5 px-3 px-md-4">
 
     <!-- Page Breadcrumb & Quick Switcher (Visible in Paged Mode) -->
     <div class="page-breadcrumb no-print" ng-if="deckMode">
       <div class="d-flex align-items-center gap-2">
         <span class="badge rounded-pill text-bg-dark border border-warning border-opacity-50" style="color:var(--gold-light);">
-          Page {{activeSlide + 1}} / {{slides.length}}
+          {{activeSlide + 1}} / {{slides.length}}
         </span>
-        <strong class="text-white">{{slides[activeSlide].label}}</strong>
+        <strong class="text-white">{{slides[activeSlide].shortLabel}}</strong>
       </div>
-      <div class="d-none d-md-flex align-items-center gap-2">
-        <span>Scenario: <strong style="color:var(--gold-light);">{{scenarios[scenarioKey].name}}</strong></span>
-        <span>•</span>
-        <span>Currency: <strong style="color:var(--emerald);">{{currency}}</strong></span>
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge rounded-pill bg-secondary bg-opacity-25 text-warning border border-warning border-opacity-25">{{scenarios[scenarioKey].name}}</span>
       </div>
     </div>
 
@@ -292,36 +279,36 @@
          PAGE 1: THE ASYMMETRIC DEAL HOOK
          ======================================================================= -->
     <section id="overview" class="slide-section hero-section" ng-class="{'active-slide': isCurrentPage('overview')}">
-      <div class="row row-cols-2 row-cols-md-3 row-cols-xl-5 g-2 g-md-3 mb-4">
-        <div class="col">
+      <div class="row g-2 g-md-3 mb-4">
+        <div class="col-6 col-md-4 col-xl">
           <div class="stat-ribbon-item h-100">
             <small>Anchor Capital</small>
             <strong>{{formatMoney(sim.capitalAud, true)}}</strong>
             <span>{{currency === 'AUD' ? '₹8.50 Crore Equiv.' : 'A$1.20M AUD Equiv.'}}</span>
           </div>
         </div>
-        <div class="col">
+        <div class="col-6 col-md-4 col-xl">
           <div class="stat-ribbon-item h-100">
             <small>Investor Ownership</small>
             <strong>70.0%</strong>
             <span>Majority Property Rights</span>
           </div>
         </div>
-        <div class="col">
+        <div class="col-6 col-md-4 col-xl">
           <div class="stat-ribbon-item h-100">
             <small>Market Entry Dip</small>
             <strong>-8.0%</strong>
             <span>30-Year Reset Window</span>
           </div>
         </div>
-        <div class="col">
+        <div class="col-6 col-md-4 col-xl">
           <div class="stat-ribbon-item h-100">
             <small>Day-1 Cash Yield</small>
             <strong>5.0%–6.0%</strong>
             <span>Paid From Year 1</span>
           </div>
         </div>
-        <div class="col col-12 col-md-6 col-xl">
+        <div class="col-12 col-md-8 col-xl">
           <div class="stat-ribbon-item h-100">
             <small>Year 6–7 Target</small>
             <strong>{{year6.moic.toFixed(2)}}x – {{year7.moic.toFixed(2)}}x</strong>
