@@ -521,7 +521,10 @@
       $scope.mobileMenuOpen = false;
     };
 
-    $scope.goToSlide = function (idx) {
+    $scope.goToSlide = function (idx, $event) {
+      if ($event && typeof $event.preventDefault === 'function') {
+        $event.preventDefault();
+      }
       if (idx < 0 || idx >= $scope.slides.length) return;
       $scope.activeSlide = idx;
       $scope.visitedSlides[idx] = true;
@@ -541,7 +544,10 @@
       }
     };
 
-    $scope.goToPage = function (pageId) {
+    $scope.goToPage = function (pageId, $event) {
+      if ($event && typeof $event.preventDefault === 'function') {
+        $event.preventDefault();
+      }
       for (var i = 0; i < $scope.slides.length; i++) {
         if ($scope.slides[i].id === pageId) {
           $scope.goToSlide(i);

@@ -6,7 +6,7 @@
   <title>JP Asset Holdings Pty Ltd — Melbourne Commercial Property Investor Portal</title>
   <meta name="description" content="Structured 6–7 year Melbourne commercial property investment portal by JP Asset Holdings Pty Ltd: $1.2M AUD (₹8.5 Cr), 70% investor rights, 5–6%+ Day-1 yield, and downside shock resilience." />
   <meta name="keywords" content="Melbourne commercial property investment, JP Asset Holdings Pty Ltd, Fitzroy commercial real estate, Australian commercial property syndicate, Melbourne Metro Tunnel property growth, 70/30 commercial equity, NRI Australia property investment" />
-  <meta name="author" content="JP Asset Holdings Pty Ltd" />
+  <meta name="author" content="Pillow Gold Developers LLC (Prepared for JP Asset Holdings Pty Ltd)" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://jsepkt.github.io/jp-asset-melbourne-portal/" />
   <meta name="theme-color" content="#0b111a" />
@@ -49,12 +49,21 @@
         }
       },
       {
+        "@type": "Organization",
+        "name": "Pillow Gold Developers LLC",
+        "description": "Project Verification, Quantitative Modeling & Investor Portal Engineering"
+      },
+      {
         "@type": "FinancialProduct",
         "name": "Melbourne Commercial Property Co-Investment (6–8 Year Horizon)",
         "description": "Structured commercial property co-investment targeting $1.2M AUD (₹8.5 Cr) with 70% investor rights, 5–6% Year-1 cash yield, and bank-financed portfolio expansion.",
         "provider": {
           "@type": "Organization",
           "name": "JP Asset Holdings Pty Ltd"
+        },
+        "creator": {
+          "@type": "Organization",
+          "name": "Pillow Gold Developers LLC"
         },
         "url": "https://jsepkt.github.io/jp-asset-melbourne-portal/"
       }
@@ -102,54 +111,54 @@
   </svg>
 
   <!-- =========================================================================
-       MOBILE-FIRST TOP HEADER + DESKTOP COMMAND BAR
+       EXECUTIVE INSTITUTIONAL HEADER + PERSISTENT SITE NAVIGATION
        ========================================================================= -->
-  <header class="topbar no-print">
+  <header class="topbar no-print" role="banner">
     <div class="container-xxl py-2 px-3 px-md-4 d-flex align-items-center justify-content-between flex-nowrap gap-2">
-      <div class="brand-cluster">
+      <a href="#/welcome" ng-click="goToPage('welcome', $event)" class="brand-cluster text-decoration-none">
         <div class="brand-mark flex-shrink-0">JP</div>
         <div class="brand-text">
-          <h1 class="text-truncate">JP Asset Holdings Pty Ltd</h1>
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            <h1 class="text-truncate m-0">JP Asset Holdings Pty Ltd</h1>
+            <span class="header-verified-pill d-none d-xl-inline-flex align-items-center gap-1">
+              <i class="bi bi-patch-check-fill"></i>
+              <span>Verified by Pillow Gold Developers LLC</span>
+            </span>
+          </div>
           <span class="d-none d-sm-block text-truncate">380 Brunswick St, Fitzroy, Melbourne VIC 3065</span>
         </div>
-      </div>
+      </a>
 
-      <!-- Desktop Page Navigation -->
-      <nav class="nav nav-pills d-none d-xxl-flex align-items-center gap-1" aria-label="Investor Pages">
-        <button type="button"
-                class="nav-pill"
-                ng-repeat="s in slides"
-                ng-class="{active: activeSlide === $index}"
-                ng-click="goToSlide($index)">
-          {{s.label}}
-        </button>
-      </nav>
-
-      <!-- Desktop Controls -->
-      <div class="d-none d-lg-flex align-items-center flex-wrap gap-2">
-        <span class="read-progress-pill" title="Pages reviewed">
+      <!-- Desktop Command Controls -->
+      <div class="d-none d-lg-flex align-items-center flex-nowrap gap-2 flex-shrink-0">
+        <span class="read-progress-pill" title="Briefing sections reviewed">
           {{getExplorationPct()}}% Briefed
         </span>
-        <div class="segmented" role="group" title="Switch Currency">
+        <div class="segmented" role="group" aria-label="Display Currency">
           <button type="button" ng-class="{active: currency === 'AUD'}" ng-click="setCurrency('AUD')">AUD $</button>
           <button type="button" ng-class="{active: currency === 'INR'}" ng-click="setCurrency('INR')">INR ₹</button>
         </div>
-        <div class="segmented" role="group" title="Select Scenario">
+        <div class="segmented" role="group" aria-label="Projection Scenario">
           <button type="button" ng-class="{active: scenarioKey === 'conservative'}" ng-click="setScenario('conservative')">Conservative</button>
           <button type="button" ng-class="{active: scenarioKey === 'base'}" ng-click="setScenario('base')">Base</button>
           <button type="button" ng-class="{active: scenarioKey === 'growth'}" ng-click="setScenario('growth')">Growth</button>
         </div>
-        <button type="button" class="btn-outline" ng-click="toggleDeckMode()">
+        <button type="button" class="btn-outline" ng-click="toggleDeckMode()" title="Switch between structured pages and full scroll">
+          <i class="bi me-1" ng-class="deckMode ? 'bi-view-list' : 'bi-easel'"></i>
           {{deckMode ? 'All Pages' : 'Paged View'}}
         </button>
-        <button type="button" class="btn-outline" ng-click="printDeck()">
+        <button type="button" class="btn-outline" ng-click="printDeck()" title="Export PDF Investor Brief">
           <i class="bi bi-file-earmark-pdf me-1"></i>PDF
         </button>
+        <a href="#/next-steps" class="btn-primary btn-header-cta" ng-click="goToPage('next-steps', $event)">
+          <i class="bi bi-calendar2-check"></i>
+          <span>Reserve Tour</span>
+        </a>
       </div>
 
-      <!-- Mobile Compact Controls -->
+      <!-- Mobile / Tablet Compact Controls -->
       <div class="d-flex d-lg-none align-items-center gap-2 flex-shrink-0">
-        <div class="segmented" role="group">
+        <div class="segmented" role="group" aria-label="Currency">
           <button type="button" ng-class="{active: currency === 'AUD'}" ng-click="setCurrency('AUD')">A$</button>
           <button type="button" ng-class="{active: currency === 'INR'}" ng-click="setCurrency('INR')">₹</button>
         </div>
@@ -161,18 +170,30 @@
       </div>
     </div>
 
-    <!-- Laptop Sub-Nav Bar (992px–1399px so all pages stay 1-click accessible on laptops) -->
-    <div class="desktop-subnav d-none d-lg-block d-xxl-none">
-      <div class="container-xxl px-3 px-md-4 py-1 d-flex align-items-center gap-1">
-        <button type="button"
-                class="nav-pill text-nowrap"
-                ng-repeat="s in slides"
-                ng-class="{active: activeSlide === $index}"
-                ng-click="goToSlide($index)">
-          {{s.label}}
-        </button>
+    <!-- Primary Site Navigation Bar (Tablet md+ and Desktop) -->
+    <nav class="site-navbar d-none d-md-block" aria-label="Primary Site Navigation">
+      <div class="container-xxl px-3 px-md-4 site-navbar-inner">
+        <a href="#/{{s.id}}"
+           class="site-nav-link"
+           ng-repeat="s in slides"
+           ng-class="{active: activeSlide === $index}"
+           ng-click="goToSlide($index, $event)">
+          <i class="bi {{s.icon}}"></i>
+          <span>{{s.label}}</span>
+        </a>
       </div>
-    </div>
+    </nav>
+
+    <!-- Mobile Top Quick-Navigation Pills (< 768px) -->
+    <nav class="mobile-top-pills d-flex d-md-none" aria-label="Mobile Quick Section Links">
+      <button type="button"
+              class="mobile-top-pill"
+              ng-repeat="s in slides"
+              ng-class="{active: activeSlide === $index}"
+              ng-click="goToSlide($index)">
+        {{s.shortLabel}}
+      </button>
+    </nav>
   </header>
 
   <!-- =========================================================================
@@ -220,6 +241,10 @@
       <button type="button" class="btn-primary w-100 justify-content-center" ng-click="closeMobileMenu(); printDeck()">
         <i class="bi bi-file-earmark-pdf"></i> Export Investor PDF
       </button>
+      <div class="drawer-verified-note">
+        <i class="bi bi-patch-check-fill text-success me-1"></i>
+        <span>Project Verified &amp; Prepared by <strong>Pillow Gold Developers LLC</strong></span>
+      </div>
     </div>
   </aside>
 
@@ -1780,12 +1805,110 @@
     </button>
   </nav>
 
-  <footer class="footer-disclaimer">
-    Prepared for illustrative investor discussion based on the JP Asset Holdings Pty Ltd Investment Proposal (5 Dec 2026).
-    Financial scenarios (Conservative, Base, Growth), AI Screening Scores, Cost-of-Waiting Comparisons, and Year-3 Stress-Test Shock Models
-    are illustrative projections incorporating proposal assumptions ($1.2M AUD / ₹8.5 Cr, 70% investor rights, 5–6% Year-1 cash yield,
-    bank-financed portfolio expansion, 6–8 year term) and do not constitute licensed financial or tax advice. Independent legal, valuation,
-    and Australian FIRB/tax counsel is recommended prior to settlement.
+  <!-- =========================================================================
+       INSTITUTIONAL MULTI-COLUMN FOOTER & VERIFICATION CREDENTIALS
+       ========================================================================= -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container-xxl px-3 px-md-4">
+
+      <!-- Verified & Prepared Attestation Strip -->
+      <div class="footer-verified-bar">
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+          <div class="verified-shield-badge" aria-hidden="true">
+            <i class="bi bi-patch-check-fill"></i>
+          </div>
+          <div>
+            <div class="eyebrow mb-0" style="font-size:0.66rem;">Independent Technical &amp; Financial Verification</div>
+            <strong class="text-white" style="font-size:0.98rem;">
+              Project Verified &amp; Prepared by <span style="color:var(--gold-light);">Pillow Gold Developers LLC</span>
+            </strong>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <span class="audit-pill strength mb-0"><i class="bi bi-check2-circle me-1"></i>Verified Proposal Audit</span>
+          <span class="slide-badge">Ref: JP-MEL-2026-1205</span>
+        </div>
+      </div>
+
+      <!-- Main 3-Column Footer Directory -->
+      <div class="row g-4 py-4">
+        <!-- Column 1: Sponsor Entity -->
+        <div class="col-12 col-lg-4">
+          <div class="footer-col-title">Sponsoring Investment Entity</div>
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <div class="brand-mark flex-shrink-0" style="width:34px; height:34px; font-size:0.95rem;">JP</div>
+            <div>
+              <strong class="text-white d-block" style="font-size:0.95rem;">JP Asset Holdings Pty Ltd</strong>
+              <small style="color:var(--text-muted);">Australian-Registered Entity (SPV Structure)</small>
+            </div>
+          </div>
+          <ul class="footer-cred-list">
+            <li><i class="bi bi-geo-alt"></i><span>380 Brunswick Street, Fitzroy, Melbourne, VIC 3065, Australia</span></li>
+            <li><i class="bi bi-briefcase"></i><span>Target Allocation: A$1.20M (₹8.50 Cr) • 70% Investor Ownership</span></li>
+            <li><i class="bi bi-graph-up-arrow"></i><span>5%–6% Yr-1 Cash Yield • 6–8 Year Horizon</span></li>
+            <li><i class="bi bi-calendar-check"></i><span>Investment Proposal Date: 5 December 2026</span></li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Full Site Navigation -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="footer-col-title">Site Navigation</div>
+          <nav class="footer-nav-grid" aria-label="Footer Site Navigation">
+            <a href="#/{{s.id}}"
+               class="footer-nav-link"
+               ng-repeat="s in slides"
+               ng-class="{active: activeSlide === $index}"
+               ng-click="goToSlide($index, $event)">
+              <i class="bi {{s.icon}}"></i>
+              <span>{{s.label}}</span>
+            </a>
+          </nav>
+          <div class="d-flex flex-wrap gap-2 mt-3 no-print">
+            <button type="button" class="btn-outline py-1 px-3" style="font-size:0.74rem;" ng-click="toggleDeckMode()">
+              {{deckMode ? 'View All Pages' : 'Paged View'}}
+            </button>
+            <button type="button" class="btn-outline py-1 px-3" style="font-size:0.74rem;" ng-click="printDeck()">
+              <i class="bi bi-printer me-1"></i>Print / PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Column 3: Pillow Gold Developers LLC Verification Credentials -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="footer-cred-card">
+            <div class="footer-col-title mb-2" style="color:var(--emerald);">Prepared &amp; Verified By</div>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <div class="pg-crest" aria-hidden="true">PG</div>
+              <div>
+                <strong class="text-white d-block" style="font-size:0.96rem;">Pillow Gold Developers LLC</strong>
+                <small style="color:var(--gold-light);">Verified Financial Portal &amp; Engineering Partner</small>
+              </div>
+            </div>
+            <ul class="footer-cred-list mb-0">
+              <li><i class="bi bi-shield-check text-success"></i><span><strong>Verification Status:</strong> Project Verified &amp; Prepared (5 Dec 2026)</span></li>
+              <li><i class="bi bi-cpu text-info"></i><span><strong>Delivered Scope:</strong> Proposal Data Audit, 7-Yr Financial &amp; Shock Stress-Test Modeling</span></li>
+              <li><i class="bi bi-building-check text-warning"></i><span><strong>Sponsor Audited:</strong> JP Asset Holdings Pty Ltd (Fitzroy, Melbourne)</span></li>
+              <li><i class="bi bi-globe2"></i><span><strong>Live Portal:</strong> jsepkt.github.io/jp-asset-melbourne-portal</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Legal Disclaimer & Copyright Strip -->
+      <div class="footer-bottom">
+        <p class="mb-2">
+          Prepared &amp; verified by <strong>Pillow Gold Developers LLC</strong> for illustrative investor discussion based on the
+          JP Asset Holdings Pty Ltd Investment Proposal (5 Dec 2026). Financial scenarios (Conservative, Base, Growth), AI Screening Scores,
+          Cost-of-Waiting Comparisons, and Year-3 Stress-Test Shock Models incorporate proposal assumptions ($1.2M AUD / ₹8.5 Cr,
+          70% investor rights, 5–6% Year-1 cash yield, bank-financed portfolio expansion, 6–8 year term) and do not constitute
+          licensed financial or tax advice. Independent legal, valuation, and Australian FIRB/tax counsel is recommended prior to settlement.
+        </p>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2 border-top border-secondary border-opacity-25">
+          <span>© 2026 JP Asset Holdings Pty Ltd • Melbourne, Victoria, Australia</span>
+          <span>Project Verified &amp; Prepared by <strong style="color:var(--gold-light);">Pillow Gold Developers LLC</strong></span>
+        </div>
+      </div>
+    </div>
   </footer>
 
   <!-- Local Vendored Bootstrap 5.3.3 Bundle JS -->
