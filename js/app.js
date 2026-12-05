@@ -78,8 +78,6 @@
       $scope.deckMode = true;
       $scope.activeSlide = 0;
       $scope.mobileMenuOpen = false;
-      $scope.legalModalOpen = false;
-      $scope.legalTab = 'all';
       $scope.selectedPhaseIndex = 0;
       $scope.hoverYearIndex = 5;
       $scope.hoverShockIndex = 2;
@@ -124,14 +122,13 @@
 
       if (typeof window.addEventListener === 'function') {
         window.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && ($scope.legalModalOpen || $scope.mobileMenuOpen)) {
+          if (e.key === 'Escape' && $scope.mobileMenuOpen) {
             $scope.$apply(function () {
-              $scope.legalModalOpen = false;
               $scope.mobileMenuOpen = false;
             });
             return;
           }
-          if ($scope.legalModalOpen || !$scope.deckMode) return;
+          if (!$scope.deckMode) return;
           var tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
           if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
           if (e.key === 'ArrowRight') {
@@ -162,23 +159,6 @@
 
       $scope.closeMobileMenu = function () {
         $scope.mobileMenuOpen = false;
-      };
-
-      $scope.openLegalModal = function (tab, $event) {
-        if ($event && typeof $event.preventDefault === 'function') {
-          $event.preventDefault();
-        }
-        $scope.legalTab = tab || 'all';
-        $scope.legalModalOpen = true;
-        $scope.mobileMenuOpen = false;
-      };
-
-      $scope.closeLegalModal = function () {
-        $scope.legalModalOpen = false;
-      };
-
-      $scope.setLegalTab = function (tab) {
-        $scope.legalTab = tab || 'all';
       };
 
       $scope.goToSlide = function (idx, $event) {

@@ -135,11 +135,11 @@
        ========================================================================= -->
   <header class="topbar no-print" role="banner">
     <div class="container-xxl py-2 px-3 px-md-4 d-flex align-items-center justify-content-between flex-nowrap gap-2">
-      <a href="#/welcome" ng-click="goToPage('welcome', $event)" class="brand-cluster text-decoration-none">
-        <div class="brand-mark flex-shrink-0">JP</div>
+      <div class="brand-cluster">
+        <a href="#/welcome" ng-click="goToPage('welcome', $event)" class="brand-mark flex-shrink-0 text-decoration-none">JP</a>
         <div class="brand-text">
           <div class="d-flex align-items-center gap-2 flex-wrap">
-            <h1 class="text-truncate m-0">JP Asset Holdings Pty Ltd</h1>
+            <a href="#/welcome" ng-click="goToPage('welcome', $event)" class="text-decoration-none"><h1 class="text-truncate m-0">JP Asset Holdings Pty Ltd</h1></a>
             <a href="https://pillowgold.com" target="_blank" rel="noopener noreferrer"
                class="header-verified-pill d-none d-xl-inline-flex align-items-center gap-1 text-decoration-none"
                title="Project Verified & Prepared by Pillow Gold Developers LLC (Denton, TX)">
@@ -149,7 +149,7 @@
           </div>
           <span class="d-none d-sm-block text-truncate">380 Brunswick St, Fitzroy, Melbourne VIC 3065</span>
         </div>
-      </a>
+      </div>
 
       <!-- Desktop Command Controls -->
       <div class="d-none d-lg-flex align-items-center flex-nowrap gap-2 flex-shrink-0">
@@ -273,11 +273,11 @@
         </div>
         <div class="small mt-1" style="color:var(--text-muted);">Denton, TX 76209 • info@pillowgold.com • pillowgold.com</div>
         <div class="mt-2 pt-2 border-top border-secondary border-opacity-25 d-flex justify-content-center gap-2 flex-wrap">
-          <a href="#legal-notice" class="cred-link small" ng-click="openLegalModal('all', $event)">Legal &amp; Terms</a>
+          <a href="legal.html" class="cred-link small">Legal &amp; Terms</a>
           <span class="text-secondary">•</span>
-          <a href="#privacy-policy" class="cred-link small" ng-click="openLegalModal('privacy', $event)">Privacy</a>
+          <a href="privacy-policy.html" class="cred-link small">Privacy Policy</a>
           <span class="text-secondary">•</span>
-          <a href="#copyright" class="cred-link small" ng-click="openLegalModal('copyright', $event)">Copyright</a>
+          <a href="legal.html#copyright" class="cred-link small">Copyright</a>
         </div>
       </div>
     </div>
@@ -2095,215 +2095,50 @@
         </div>
       </div>
 
-      <!-- Mandatory Dual-Jurisdiction Legal Notice & Proprietary IP Warning -->
-      <div class="footer-legal-banner" id="legal-notice">
-        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3 pb-2 border-bottom border-secondary border-opacity-25">
+      <!-- Compact Legal Compliance Strip Linking to Standalone Compliance Pages -->
+      <div class="footer-legal-banner py-3">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
           <div class="d-flex align-items-center gap-2">
             <span class="legal-warn-badge"><i class="bi bi-shield-exclamation"></i></span>
-            <strong class="text-white" style="font-size:0.92rem;">Mandatory Legal Notification • Proprietary IP, Liability Shield &amp; Cross-Border Compliance (US &amp; Australia)</strong>
+            <strong class="text-white" style="font-size:0.88rem;">Confidential IP Notice • Investment Risk &amp; Cross-Border Legal Governance (AU &amp; U.S.)</strong>
           </div>
-          <span class="audit-pill gap mb-0">AU Law + US / Texas Law</span>
+          <span class="audit-pill gap mb-0">Victoria Law + Texas Law</span>
         </div>
-
-        <div class="row g-3 mb-3">
-          <div class="col-12 col-md-6 col-xl-3">
-            <div class="legal-mini-box">
-              <strong class="d-block mb-1" style="color:var(--gold-light);"><i class="bi bi-c-circle me-1"></i>Exclusive IP &amp; Anti-Misuse</strong>
-              <p class="mb-0">
-                All investment data, models, valuations, and proprietary analytics belong solely to <strong>JP Asset Holdings Pty Ltd</strong>.
-                Unauthorized copying, scraping, sharing, or misuse is strictly prohibited and subject to lawsuits, injunctions, and statutory damages
-                under Australian (<em>Copyright Act 1968 (Cth)</em>) &amp; U.S. (<em>17 U.S.C. § 101 et seq.</em>) law.
-              </p>
-            </div>
-          </div>
-          <div class="col-12 col-md-6 col-xl-3">
-            <div class="legal-mini-box">
-              <strong class="d-block mb-1" style="color:#ff9aa2;"><i class="bi bi-exclamation-triangle me-1"></i>Returns Not Guaranteed</strong>
-              <p class="mb-0">
-                Included figures (5%–6% yield, 6–8 yr scenarios, MOIC) are strictly illustrative proposal projections (5 Dec 2026) and do
-                <strong>not guarantee returns or capital protection</strong>. Not a PDS, prospectus, or securities offer under the Australian
-                <em>Corporations Act 2001 (Cth)</em>, U.S. <em>Securities Act of 1933</em>, or <em>Texas Securities Act</em>.
-              </p>
-            </div>
-          </div>
-          <div class="col-12 col-md-6 col-xl-3">
-            <div class="legal-mini-box">
-              <strong class="d-block mb-1" style="color:#4ef0aa;"><i class="bi bi-shield-check me-1"></i>Pillow Gold Non-Responsibility</strong>
-              <p class="mb-0">
-                <strong>Pillow Gold Developers LLC</strong> (Texas, USA) acted solely as independent software developer/portal preparer and assumes
-                <strong>zero legal, financial, advisory, or fiduciary responsibility</strong> for any loss, dispute, market shift, or investment outcome.
-                Governed as to Pillow Gold LLC by <strong>U.S. &amp; Texas Law</strong> (Denton County, TX).
-              </p>
-            </div>
-          </div>
-          <div class="col-12 col-md-6 col-xl-3">
-            <div class="legal-mini-box">
-              <strong class="d-block mb-1" style="color:#7cc0ff;"><i class="bi bi-incognito me-1"></i>Privacy &amp; Dual Governing Law</strong>
-              <p class="mb-0">
-                Simulator preferences stay locally in your browser (<code>localStorage</code>) with zero third-party ad tracking, aligned with the Australian
-                <em>Privacy Act 1988 (APPs)</em> &amp; <em>Texas TDPSA</em>. Investment matters governed by <strong>Victoria, Australia</strong> law;
-                software/preparer matters by <strong>Texas, USA</strong> law.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
-          <div class="d-flex flex-wrap gap-2">
-            <button type="button" class="legal-tab-pill" ng-click="openLegalModal('all', $event)">
+        <p class="mb-3" style="font-size:0.78rem; color:var(--text-muted); line-height:1.55;">
+          All investment proposal data belongs exclusively to <strong>JP Asset Holdings Pty Ltd</strong>; copying, scraping, or misuse is strictly prohibited and actionable under Australian &amp; U.S. copyright/trade-secret law.
+          Projections are illustrative only — returns are <strong>not guaranteed</strong>. <strong>Pillow Gold Developers LLC</strong> (Texas, USA) acted solely as technical software preparer and assumes <strong>zero financial or legal liability</strong> under U.S. &amp; Texas law.
+        </p>
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <nav class="d-flex flex-wrap gap-2" aria-label="Legal and Privacy Pages">
+            <a href="privacy-policy.html" class="legal-tab-pill text-decoration-none">
+              <i class="bi bi-lock me-1"></i>Privacy Policy (AU / US)
+            </a>
+            <a href="legal.html" class="legal-tab-pill text-decoration-none">
               <i class="bi bi-file-earmark-text me-1"></i>Full Legal Notification
-            </button>
-            <button type="button" class="legal-tab-pill" ng-click="openLegalModal('privacy', $event)">
-              <i class="bi bi-lock me-1"></i>Privacy Policy (AU/US)
-            </button>
-            <button type="button" class="legal-tab-pill" ng-click="openLegalModal('copyright', $event)">
-              <i class="bi bi-c-circle me-1"></i>Copyright &amp; Enforcement
-            </button>
-            <button type="button" class="legal-tab-pill" ng-click="openLegalModal('risk', $event)">
+            </a>
+            <a href="legal.html#copyright" class="legal-tab-pill text-decoration-none">
+              <i class="bi bi-c-circle me-1"></i>Copyright &amp; Anti-Misuse
+            </a>
+            <a href="legal.html#risk" class="legal-tab-pill text-decoration-none">
               <i class="bi bi-graph-down me-1"></i>Investment Risk Disclosure
-            </button>
-            <button type="button" class="legal-tab-pill" ng-click="openLegalModal('liability', $event)">
-              <i class="bi bi-shield-lock me-1"></i>Pillow Gold Liability Waiver
-            </button>
-          </div>
-          <small style="color:var(--text-muted);">Strictly Confidential • Independent Legal &amp; FIRB Advice Required</small>
+            </a>
+            <a href="legal.html#liability" class="legal-tab-pill text-decoration-none">
+              <i class="bi bi-shield-lock me-1"></i>Pillow Gold Liability Shield
+            </a>
+          </nav>
+          <small style="color:var(--text-dim);">Independent Legal, Valuation &amp; FIRB Counsel Required</small>
         </div>
       </div>
 
       <!-- Bottom Legal Disclaimer & Copyright Strip -->
       <div class="footer-bottom">
-        <p class="mb-2">
-          <strong>Copyright &amp; Jurisdiction Notice:</strong> All investment proposal materials, financial models, and asset information are proprietary property of
-          <strong>JP Asset Holdings Pty Ltd</strong> (380 Brunswick Street, Fitzroy, Melbourne, VIC 3065, Australia). Portal engineering prepared by
-          <strong>Pillow Gold Developers LLC</strong> (Denton, TX 76209, USA), which accepts no responsibility or liability for investment outcomes under U.S. Federal or Texas law.
-          Returns are not guaranteed and principal is at risk. Independent Australian legal, tax, valuation, and FIRB counsel is mandatory prior to commitment.
-        </p>
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2 border-top border-secondary border-opacity-25">
-          <span>© 2026 JP Asset Holdings Pty Ltd (Proposal Content &amp; Data) • All Rights Reserved Worldwide</span>
-          <span>© 2026 Portal Prepared by <strong style="color:var(--gold-light);">Pillow Gold Developers LLC</strong> (Denton, TX, USA) • Zero Financial Liability</span>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <span>© 2026 JP Asset Holdings Pty Ltd (Melbourne, Victoria, Australia) • Proprietary Data &amp; Content</span>
+          <span>Prepared by <strong style="color:var(--gold-light);">Pillow Gold Developers LLC</strong> (Denton, TX, USA) • <a href="privacy-policy.html" class="cred-link">Privacy Policy</a> • <a href="legal.html" class="cred-link">Legal Terms</a></span>
         </div>
       </div>
     </div>
   </footer>
-
-  <!-- =========================================================================
-       FULL LEGAL NOTIFICATION, PRIVACY POLICY, COPYRIGHT & LIABILITY MODAL
-       ========================================================================= -->
-  <div class="legal-modal-backdrop no-print" ng-if="legalModalOpen" ng-click="closeLegalModal()"></div>
-  <section class="legal-modal-panel no-print" ng-if="legalModalOpen" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
-    <div class="legal-modal-header">
-      <div class="d-flex align-items-center gap-3">
-        <span class="legal-warn-badge"><i class="bi bi-bank2"></i></span>
-        <div>
-          <div class="eyebrow mb-0" style="font-size:0.66rem;">Cross-Border Legal Notice • Australia (VIC) &amp; United States (TX)</div>
-          <h2 id="legalModalTitle" class="m-0 text-white" style="font-size:1.12rem;">Legal Notification, Copyright, Privacy Policy &amp; Liability Disclaimer</h2>
-        </div>
-      </div>
-      <button type="button" class="btn-outline px-3 py-1" ng-click="closeLegalModal()" aria-label="Close Legal Notification">
-        <i class="bi bi-x-lg me-1"></i>Close
-      </button>
-    </div>
-
-    <div class="legal-modal-tabs">
-      <button type="button" class="legal-tab-pill" ng-class="{active: legalTab === 'all'}" ng-click="setLegalTab('all')">All Clauses</button>
-      <button type="button" class="legal-tab-pill" ng-class="{active: legalTab === 'copyright'}" ng-click="setLegalTab('copyright')">Copyright &amp; Anti-Misuse</button>
-      <button type="button" class="legal-tab-pill" ng-class="{active: legalTab === 'risk'}" ng-click="setLegalTab('risk')">Investment Risk</button>
-      <button type="button" class="legal-tab-pill" ng-class="{active: legalTab === 'liability'}" ng-click="setLegalTab('liability')">Pillow Gold Waiver</button>
-      <button type="button" class="legal-tab-pill" ng-class="{active: legalTab === 'privacy'}" ng-click="setLegalTab('privacy')">Privacy Policy</button>
-    </div>
-
-    <div class="legal-modal-body">
-      <div class="legal-clause-card" ng-if="legalTab === 'all' || legalTab === 'copyright'">
-        <h3 style="color:var(--gold-light);"><i class="bi bi-c-circle me-2"></i>1. Exclusive Ownership, Copyright &amp; Anti-Misuse Prosecution Notice</h3>
-        <p>
-          <strong>© 2026 JP Asset Holdings Pty Ltd. All Rights Reserved.</strong> All investment proposal text, commercial property thesis, asset valuation assumptions,
-          yield structures, debt/LVR tables, scenario forecasts, branding, and confidential financial data presented across this web portal remain the
-          <strong>sole and exclusive intellectual property of JP Asset Holdings Pty Ltd</strong> (380 Brunswick Street, Fitzroy, Melbourne, VIC 3065, Australia).
-          Software code, responsive layout architecture, interactive financial calculation scripts, and custom technical components engineered for presentation
-          are prepared by <strong>Pillow Gold Developers LLC</strong> (Denton, Texas 76209, USA) exclusively for this engagement.
-        </p>
-        <p class="mb-0">
-          <strong>Strict Prohibition &amp; Legal Remedies:</strong> No portion of this portal or its underlying proposal data may be copied, reproduced, scraped, mirrored,
-          republished, uploaded, sold, reverse-engineered, used to train external automated systems, or misused in any form without prior express written authorization
-          from an executive director of JP Asset Holdings Pty Ltd. Any unauthorized copying, misappropriation, breach of confidence, or commercial misuse constitutes
-          an actionable violation under the <strong>Australian <em>Copyright Act 1968 (Cth)</em></strong>, the <strong><em>Corporations Act 2001 (Cth)</em></strong>, equitable breach
-          of confidence, the <strong>United States <em>Copyright Act</em> (17 U.S.C. §§ 101 et seq.)</strong>, the <strong>Digital Millennium Copyright Act (DMCA)</strong>,
-          the <strong><em>Defend Trade Secrets Act</em> (18 U.S.C. § 1836)</strong>, and the <strong><em>Texas Uniform Trade Secrets Act</em> (Tex. Civ. Prac. &amp; Rem. Code Ch. 134A)</strong>.
-          <strong>Legal proceedings, emergency injunctive relief, cease-and-desist enforcement, civil lawsuits for statutory and actual damages, disgorgement of profits,
-          and full recovery of legal fees and court costs will be pursued against any infringing or misusing party.</strong>
-        </p>
-      </div>
-
-      <div class="legal-clause-card" ng-if="legalTab === 'all' || legalTab === 'risk'">
-        <h3 style="color:#ff9aa2;"><i class="bi bi-exclamation-octagon me-2"></i>2. Investment Proposal Disclosure — No Guarantee of Returns (Australian &amp; U.S. Securities Notice)</h3>
-        <p>
-          <strong>Illustrative Information Only:</strong> All numbers, target capital figures ($1.2M AUD / ₹8.5 Cr), 70% shareholder illustrations, projected cash yields (5%–6%),
-          escalation assumptions (3%–4%), 6–8 year exit wealth projections (Conservative, Base, Growth), Cost-of-Waiting figures, AI screening scores, and Year-3
-          shock recovery stress tests represent strictly <strong>illustrative modeling derived from the 5 December 2026 investment proposal</strong>.
-          <strong>Returns, rental distributions, property appreciation, occupancy rates, lending terms, and capital recovery are NOT guaranteed.</strong>
-          Commercial real estate carries substantial risk, including vacancy, market downturns, interest rate spikes, AUD/INR currency fluctuation, tenant insolvency, illiquidity, and loss of invested capital.
-        </p>
-        <p class="mb-0">
-          <strong>Non-Solicitation &amp; Regulatory Status (Australia &amp; USA):</strong> Nothing contained on this website constitutes financial product advice, personal investment advice,
-          legal advice, tax advice, a Product Disclosure Statement (PDS), or a prospectus under <strong>Chapter 7 of the Australian <em>Corporations Act 2001 (Cth)</em></strong>
-          or regulatory rules of the <strong>Australian Securities and Investments Commission (ASIC)</strong>; participation (if any) is strictly subject to formal wholesale/sophisticated
-          investor qualification (s 708 / s 761G), executed legal agreements, physical property inspection, and independent <strong>FIRB</strong> and Australian tax counsel.
-          Furthermore, under <strong>United States Federal Securities Law (<em>Securities Act of 1933</em>, <em>Securities Exchange Act of 1934</em>)</strong> and the
-          <strong><em>Texas Securities Act</em> (Tex. Gov't Code Ch. 4001)</strong>, this website does <strong>not</strong> constitute an offer to sell or a solicitation of an offer to buy securities in the United States.
-        </p>
-      </div>
-
-      <div class="legal-clause-card" ng-if="legalTab === 'all' || legalTab === 'liability'">
-        <h3 style="color:#4ef0aa;"><i class="bi bi-shield-lock me-2"></i>3. Complete Non-Responsibility &amp; Liability Waiver — Pillow Gold Developers LLC (U.S. &amp; Texas Law)</h3>
-        <p>
-          <strong>Technical &amp; Presentation Role Only:</strong> <strong>Pillow Gold Developers LLC</strong> (a Texas limited liability company, Denton, TX 76209, USA; pillowgold.com)
-          was engaged solely as an independent software engineering and digital presentation preparer to build the user interface and interactive mathematical calculators
-          reflecting proposal figures supplied for <strong>JP Asset Holdings Pty Ltd</strong>. Pillow Gold Developers LLC is <strong>not</strong> a partner, co-sponsor, fiduciary,
-          investment adviser, Australian Financial Services Licensee (AFSL), SEC/FINRA broker-dealer, real estate broker, property valuer, auditor, or escrow trustee.
-        </p>
-        <p class="mb-0">
-          <strong>Absolute Limitation of Liability:</strong> To the maximum extent permitted under applicable laws of the <strong>State of Texas</strong> and the
-          <strong>United States of America</strong> (including the <em>Texas Business &amp; Commerce Code</em> and <em>Texas Civil Practice &amp; Remedies Code</em>),
-          <strong>Pillow Gold Developers LLC, its owners, members, officers, developers, and affiliates assume ZERO responsibility and shall NOT be liable</strong>
-          in contract, tort, negligence, strict liability, equity, or otherwise for any direct, indirect, incidental, consequential, special, or punitive damages,
-          financial losses, capital loss, lost profits, calculation reliance, counterparty default, transaction failure, or legal claim arising out of or in connection
-          with this website, its projections, or any investment made with JP Asset Holdings Pty Ltd. By accessing or relying upon this portal, users expressly release and hold harmless
-          Pillow Gold Developers LLC from all claims relating to investment performance or outcomes. <em>(Nothing herein excludes non-excludable statutory guarantees under Schedule 2
-          — Australian Consumer Law — of the <em>Competition and Consumer Act 2010 (Cth)</em> solely to the extent applicable and non-excludable by law.)</em>
-        </p>
-      </div>
-
-      <div class="legal-clause-card" ng-if="legalTab === 'all' || legalTab === 'privacy'">
-        <h3 style="color:#7cc0ff;"><i class="bi bi-incognito me-2"></i>4. Privacy Policy &amp; Dual-Jurisdiction Governing Law (Australia &amp; United States)</h3>
-        <p>
-          <strong>Data Minimization &amp; Local-Only Storage:</strong> This portal is hosted as a static application and does not deploy invasive third-party advertising trackers,
-          payment processors, or server-side databases. Simulator sliders, currency toggles (AUD / INR), scenario settings, and optional Expression of Interest (Investor Name) inputs
-          are stored locally solely in your device's browser <code>localStorage</code> (<code>jp_investor_prefs_v1</code>) for convenience and may be cleared immediately via the simulator <strong>Reset</strong>
-          button or browser storage settings. Direct inquiries transmitted voluntarily to <strong>Pillow Gold Developers LLC</strong> (info@pillowgold.com / admin@pillowgold.com)
-          or to <strong>JP Asset Holdings Pty Ltd</strong> are processed strictly for investor communication, verification, and security in accordance with the
-          <strong>Australian <em>Privacy Act 1988 (Cth)</em> &amp; Australian Privacy Principles (APPs)</strong> and the <strong><em>Texas Data Privacy and Security Act</em> (TDPSA)</strong>.
-        </p>
-        <p class="mb-0">
-          <strong>Governing Law &amp; Exclusive Jurisdiction:</strong><br />
-          • <strong>Australian Law Jurisdiction (Investment, Property &amp; JP Asset Data):</strong> All matters relating to the commercial property investment, shareholding rights,
-          Australian regulatory compliance, and JP Asset Holdings Pty Ltd intellectual property are governed by the laws of the <strong>State of Victoria and the Commonwealth of Australia</strong>,
-          with exclusive jurisdiction in the courts of <strong>Melbourne, Victoria, Australia</strong>.<br />
-          • <strong>United States &amp; Texas Law Jurisdiction (Pillow Gold Developers LLC &amp; Portal Software):</strong> All matters, claims, or liability questions involving
-          <strong>Pillow Gold Developers LLC</strong>, its engineering deliverables, or software preparation are governed exclusively by the laws of the
-          <strong>State of Texas and the Federal Laws of the United States of America</strong>, without regard to conflict-of-law rules, with exclusive venue in the state or federal courts
-          serving <strong>Denton County, Texas, USA</strong>.
-        </p>
-      </div>
-    </div>
-
-    <div class="legal-modal-footer">
-      <small style="color:var(--text-muted);">Effective Date: 5 December 2026 • Press <kbd>Esc</kbd> to close</small>
-      <div class="d-flex gap-2">
-        <button type="button" class="btn-outline py-1 px-3" ng-click="setLegalTab('all')" ng-if="legalTab !== 'all'">Show All Clauses</button>
-        <button type="button" class="btn-primary py-1 px-3" ng-click="closeLegalModal()">I Acknowledge &amp; Close</button>
-      </div>
-    </div>
-  </section>
 
   <!-- Local Vendored Bootstrap 5.3.3 Bundle JS -->
   <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
