@@ -1761,6 +1761,48 @@ body.deck-mode .slide-section.active-slide {
   box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
+.panel,
+.door-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.panel > *:not(.card-bg-icon),
+.door-card > *:not(.card-bg-icon) {
+  position: relative;
+  z-index: 2;
+}
+
+.card-bg-icon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.22;
+  overflow: hidden;
+  transition: opacity 0.3s ease, transform 0.35s ease;
+}
+
+.panel:hover .card-bg-icon,
+.door-card:hover .card-bg-icon {
+  opacity: 0.30;
+  transform: scale(1.03);
+}
+
+.card-bg-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media print {
+  .card-bg-icon {
+    display: none !important;
+  }
+}
+
 .panel:hover,
 .kpi-card:hover,
 .door-card:hover,
