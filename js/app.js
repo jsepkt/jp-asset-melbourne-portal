@@ -29,6 +29,7 @@
     $scope.shockKey = 'combined'; // 'none', 'vacancy', 'downturn', 'combined'
     $scope.deckMode = true; // Multi-page SPA structure by default (toggleable to Full Scroll)
     $scope.activeSlide = 0;
+    $scope.mobileMenuOpen = false;
     $scope.selectedPhaseIndex = 0;
     $scope.hoverYearIndex = 5; // Default spotlight on Year 6
     $scope.hoverShockIndex = 2; // Default spotlight on Year 3 shock
@@ -483,10 +484,19 @@
       syncBodyMode();
     };
 
+    $scope.openMobileMenu = function () {
+      $scope.mobileMenuOpen = true;
+    };
+
+    $scope.closeMobileMenu = function () {
+      $scope.mobileMenuOpen = false;
+    };
+
     $scope.goToSlide = function (idx) {
       if (idx < 0 || idx >= $scope.slides.length) return;
       $scope.activeSlide = idx;
       $scope.visitedSlides[idx] = true;
+      $scope.mobileMenuOpen = false;
       if (window.location) {
         window.location.hash = '/' + $scope.slides[idx].id;
       }
